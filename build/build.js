@@ -209,8 +209,8 @@ mermaid.initialize({ startOnLoad: true, securityLevel: 'strict' });
       </section>
     </div>
     <div id="footer_wrap" class="outer">
-      <div class="space-traffic">
-        <button class="space-traveller space-traveller--satellite" type="button" aria-label="Play 3D Pinball: Space Cadet" title="Click me!" onclick="var d=document.getElementById('pinball');d.querySelector('iframe').src='/assets/pinball/';d.showModal()"></button>
+      <div class="space-traffic" aria-hidden="true">
+        <span class="space-traveller space-traveller--satellite"></span>
       </div>
       <footer class="inner">
         <p class="ticker"><span>&#9733; under construction since 2016 &#9733; hand-rolled HTML, like it's 1999 &#9733;</span></p>

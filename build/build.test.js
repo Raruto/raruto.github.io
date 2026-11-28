@@ -25,7 +25,7 @@ test('builds the Slate site with working homepage, archive, and extensionless ar
     const codeSample = read('blog/2026-08/index.html');
 
     for (const page of [home, archive, devlog]) {
-      assert.match(page, /id="footer_wrap"[^>]*>\s*<div class="space-traffic">\s*<button class="space-traveller space-traveller--satellite" type="button" aria-label="Play 3D Pinball: Space Cadet"/);
+      assert.match(page, /id="footer_wrap"[^>]*>\s*<div class="space-traffic" aria-hidden="true">\s*<span class="space-traveller space-traveller--satellite"><\/span>/);
       assert.doesNotMatch(page, /space-traveller--ufo/);
     }
     assert.ok(result.articles > 100);
