@@ -18,67 +18,67 @@ Everything I shipped and didn't delete. Grouped by family, newest first. Some st
 <h2 id="g3w-suite">G3W-SUITE</h2>
 <p>The mothership. Day job, still airborne since 2012.</p>
 <ul class="airframes airframes--compact">
-  <li><span class="airframes__tail">2026</span><a href="https://github.com/g3w-suite/g3w-suite.github.io">g3w-suite.github.io</a><p>The project website.</p></li>
-  <li><span class="airframes__tail">2023</span><a href="https://github.com/g3w-suite/g3w-suite-demo-projects">g3w-suite-demo-projects</a><p>Sample projects and data for testing.</p></li>
-  <li><span class="airframes__tail">2022</span><a href="https://github.com/g3w-suite/g3w-suite-docker">g3w-suite-docker</a><p>Docker Compose deployment.</p></li>
-  <li><span class="airframes__tail">2012</span><a href="https://github.com/g3w-suite/g3w-admin">g3w-admin</a><p>Server module.</p></li>
-  <li><span class="airframes__tail">2012</span><a href="https://github.com/g3w-suite/g3w-client">g3w-client</a><p>Map viewer.</p></li>
+  <li><span class="airframes__tail">2026</span><a href="https://github.com/g3w-suite/g3w-suite.github.io">g3w-suite.github.io</a><p>The front door.</p></li>
+  <li><span class="airframes__tail">2023</span><a href="https://github.com/g3w-suite/g3w-suite-demo-projects">g3w-suite-demo-projects</a><p>Sample projects and data. Break these, not production.</p></li>
+  <li><span class="airframes__tail">2022</span><a href="https://github.com/g3w-suite/g3w-suite-docker">g3w-suite-docker</a><p>The whole stack, one Docker Compose file.</p></li>
+  <li><span class="airframes__tail">2012</span><a href="https://github.com/g3w-suite/g3w-admin">g3w-admin</a><p>The server half.</p></li>
+  <li><span class="airframes__tail">2012</span><a href="https://github.com/g3w-suite/g3w-client">g3w-client</a><p>The map viewer half.</p></li>
 </ul>
 
 <h2 id="g3w-plugins">G3W plugins</h2>
 <p>Bolt-on modules for G3W-ADMIN. Each one exists because a customer asked "can it also&hellip;".</p>
 <ul class="airframes airframes--compact">
-  <li><span class="airframes__tail">2026</span><a href="https://github.com/g3w-suite/g3w-admin-qtimeseries/">g3w-admin-qtimeseries</a><p>Temporal layers.</p></li>
-  <li><span class="airframes__tail">2026</span><a href="https://github.com/g3w-suite/g3w-admin-qplotly/">g3w-admin-qplotly</a><p>DataPlotly integration.</p></li>
-  <li><span class="airframes__tail">2026</span><a href="https://github.com/g3w-suite/g3w-admin-filemanager/">g3w-admin-filemanager</a><p>File management.</p></li>
-  <li><span class="airframes__tail">2026</span><a href="https://github.com/g3w-suite/g3w-admin-plugins/">g3w-admin-plugins</a><p>Discover, install, and configure plugins.</p></li>
-  <li><span class="airframes__tail">2026</span><a href="https://github.com/g3w-suite/g3w-admin-panoramax">g3w-admin-panoramax</a><p>Panoramax map control.</p></li>
-  <li><span class="airframes__tail">2025</span><a href="https://github.com/g3w-suite/g3w-admin-cdu">g3w-admin-cdu</a><p>Urban-planning certificate generation.</p></li>
-  <li><span class="airframes__tail">2024</span><a href="https://github.com/g3w-suite/g3w-admin-pdnd">g3w-admin-pdnd</a><p>Italy PDND integration.</p></li>
-  <li><span class="airframes__tail">2024</span><a href="https://github.com/g3w-suite/g3w-admin-portal">g3w-admin-portal</a><p>Next-generation frontend portal.</p></li>
-  <li><span class="airframes__tail">2023</span><a href="https://github.com/g3w-suite/g3w-admin-processing">g3w-admin-processing</a><p>QGIS processing features.</p></li>
-  <li><span class="airframes__tail">2023</span><a href="https://github.com/g3w-suite/g3w-admin-sentry-monitor">g3w-admin-sentry-monitor</a><p>Sentry performance monitoring and error tracking.</p></li>
-  <li><span class="airframes__tail">2023</span><a href="https://github.com/g3w-suite/g3w-admin-ps-timeseries">g3w-admin-ps-timeseries</a><p>PS time series.</p></li>
-  <li><span class="airframes__tail">2022</span><a href="https://github.com/g3w-suite/g3w-admin-authjwt">g3w-admin-authjwt</a><p>JWT authentication.</p></li>
+  <li><span class="airframes__tail">2026</span><a href="https://github.com/g3w-suite/g3w-admin-qtimeseries/">g3w-admin-qtimeseries</a><p>Layers that move through time.</p></li>
+  <li><span class="airframes__tail">2026</span><a href="https://github.com/g3w-suite/g3w-admin-qplotly/">g3w-admin-qplotly</a><p>DataPlotly charts, wired into G3W.</p></li>
+  <li><span class="airframes__tail">2026</span><a href="https://github.com/g3w-suite/g3w-admin-filemanager/">g3w-admin-filemanager</a><p>A file manager. Yes, another one.</p></li>
+  <li><span class="airframes__tail">2026</span><a href="https://github.com/g3w-suite/g3w-admin-plugins/">g3w-admin-plugins</a><p>A plugin for plugins. Discover, install, configure.</p></li>
+  <li><span class="airframes__tail">2026</span><a href="https://github.com/g3w-suite/g3w-admin-panoramax">g3w-admin-panoramax</a><p>Panoramax imagery, one map control away.</p></li>
+  <li><span class="airframes__tail">2025</span><a href="https://github.com/g3w-suite/g3w-admin-cdu">g3w-admin-cdu</a><p>Urban-planning certificates, generated instead of hand-typed.</p></li>
+  <li><span class="airframes__tail">2024</span><a href="https://github.com/g3w-suite/g3w-admin-pdnd">g3w-admin-pdnd</a><p>Italy's PDND. Bureaucracy, as an API.</p></li>
+  <li><span class="airframes__tail">2024</span><a href="https://github.com/g3w-suite/g3w-admin-portal">g3w-admin-portal</a><p>Next-gen frontend portal. Every portal is next-gen until the next one.</p></li>
+  <li><span class="airframes__tail">2023</span><a href="https://github.com/g3w-suite/g3w-admin-processing">g3w-admin-processing</a><p>QGIS Processing, from the browser.</p></li>
+  <li><span class="airframes__tail">2023</span><a href="https://github.com/g3w-suite/g3w-admin-sentry-monitor">g3w-admin-sentry-monitor</a><p>Sentry wired in. Errors find me before customers do.</p></li>
+  <li><span class="airframes__tail">2023</span><a href="https://github.com/g3w-suite/g3w-admin-ps-timeseries">g3w-admin-ps-timeseries</a><p>PS time series. Niche, and proud of it.</p></li>
+  <li><span class="airframes__tail">2022</span><a href="https://github.com/g3w-suite/g3w-admin-authjwt">g3w-admin-authjwt</a><p>JWT auth. Tokens instead of sessions.</p></li>
 </ul>
 
 <h2 id="leaflet">Leaflet</h2>
 <p>Everything core Leaflet left out on purpose. Small, single-purpose, no framework required.</p>
 <ul class="airframes airframes--compact">
-  <li><span class="airframes__tail">2026</span><a href="https://raruto.github.io/leaflet-city-mapper">leaflet-city-mapper</a><p>A small WebGPU 3D engine for Leaflet.</p></li>
-  <li><span class="airframes__tail">2021</span><a href="https://raruto.github.io/leaflet-rotate">leaflet-rotate</a><p>Map rotation, tiles included.</p></li>
-  <li><span class="airframes__tail">2019</span><a href="https://raruto.github.io/leaflet-ui">leaflet-ui</a><p>Presets for common UI customizations.</p></li>
+  <li><span class="airframes__tail">2026</span><a href="https://raruto.github.io/leaflet-city-mapper">leaflet-city-mapper</a><p>Leaflet is flat. This bolts on a small WebGPU 3D engine.</p></li>
+  <li><span class="airframes__tail">2021</span><a href="https://raruto.github.io/leaflet-rotate">leaflet-rotate</a><p>Leaflet maps don't rotate. These ones do, tiles included.</p></li>
+  <li><span class="airframes__tail">2019</span><a href="https://raruto.github.io/leaflet-ui">leaflet-ui</a><p>Same UI tweaks on every map. Now they're presets.</p></li>
   <li><span class="airframes__tail">2019</span><a href="https://raruto.github.io/leaflet-gesture-handling">leaflet-gesture-handling</a><p>Stops the map from hijacking page scroll.</p></li>
-  <li><span class="airframes__tail">2019</span><a href="https://raruto.github.io/leaflet-kmz">leaflet-kmz</a><p>KML/KMZ file loader.</p></li>
-  <li><span class="airframes__tail">2019</span><a href="https://raruto.github.io/leaflet-edit-osm">leaflet-edit-osm</a><p>Unobtrusive "edit in OSM" control.</p></li>
-  <li><span class="airframes__tail">2019</span><a href="https://raruto.github.io/leaflet-control-layers-inline">leaflet-control-layers-inline</a><p>Inline layers control.</p></li>
-  <li><span class="airframes__tail">2019</span><a href="https://raruto.github.io/leaflet-trails">leaflet-trails</a><p>Waymarked Trails overlays.</p></li>
-  <li><span class="airframes__tail">2019</span><a href="https://raruto.github.io/leaflet-pointable">leaflet-pointable</a><p>Interact with semi-transparent tiled overlays.</p></li>
-  <li><span class="airframes__tail">2019</span><a href="https://raruto.github.io/leaflet-transparency">leaflet-transparency</a><p>Opacity slider control.</p></li>
-  <li><span class="airframes__tail">2019</span><a href="https://raruto.github.io/leaflet-npm">leaflet-npm</a><p>Skeleton repo for bundling Leaflet maps.</p></li>
-  <li><span class="airframes__tail">2018</span><a href="https://raruto.github.io/leaflet-elevation">leaflet-elevation</a><p>Elevation profiles, drawn with d3.</p></li>
-  <li><span class="airframes__tail">2018</span><a href="https://raruto.github.io/leaflet-pegman">leaflet-pegman</a><p>Google Street View, dropped into Leaflet.</p></li>
-  <li><span class="airframes__tail">2018</span><a href="https://raruto.github.io/leaflet-google">leaflet-google</a><p>Google Maps API integration.</p></li>
+  <li><span class="airframes__tail">2019</span><a href="https://raruto.github.io/leaflet-kmz">leaflet-kmz</a><p>KML/KMZ in, Leaflet layers out.</p></li>
+  <li><span class="airframes__tail">2019</span><a href="https://raruto.github.io/leaflet-edit-osm">leaflet-edit-osm</a><p>Spotted a bug in the map? "Edit in OSM", out of the way.</p></li>
+  <li><span class="airframes__tail">2019</span><a href="https://raruto.github.io/leaflet-control-layers-inline">leaflet-control-layers-inline</a><p>The layers control, unfolded inline.</p></li>
+  <li><span class="airframes__tail">2019</span><a href="https://raruto.github.io/leaflet-trails">leaflet-trails</a><p>Waymarked Trails, as overlays.</p></li>
+  <li><span class="airframes__tail">2019</span><a href="https://raruto.github.io/leaflet-pointable">leaflet-pointable</a><p>Semi-transparent tile overlays that still answer clicks.</p></li>
+  <li><span class="airframes__tail">2019</span><a href="https://raruto.github.io/leaflet-transparency">leaflet-transparency</a><p>An opacity slider. That's it.</p></li>
+  <li><span class="airframes__tail">2019</span><a href="https://raruto.github.io/leaflet-npm">leaflet-npm</a><p>Leaflet + npm skeleton. Clone, bundle, ship.</p></li>
+  <li><span class="airframes__tail">2018</span><a href="https://raruto.github.io/leaflet-elevation">leaflet-elevation</a><p>Tracks in, elevation profiles out. Drawn with d3.</p></li>
+  <li><span class="airframes__tail">2018</span><a href="https://raruto.github.io/leaflet-pegman">leaflet-pegman</a><p>Drag the pegman, get Street View. Inside Leaflet.</p></li>
+  <li><span class="airframes__tail">2018</span><a href="https://raruto.github.io/leaflet-google">leaflet-google</a><p>Google Maps, wrapped for Leaflet.</p></li>
 </ul>
 
 <h2 id="map-plumbing">Map plumbing</h2>
 <p>Pipes and valves for the Google Maps era.</p>
 <ul class="airframes airframes--compact">
-  <li><span class="airframes__tail">2018</span><a href="https://raruto.github.io/tile-proxy-php">tile-proxy-php</a><p>Caching proxy for WMTS servers.</p></li>
-  <li><span class="airframes__tail">2018</span><a href="https://raruto.github.io/google-transparency">google-transparency</a><p>Opacity slider for Google Maps.</p></li>
-  <li><span class="airframes__tail">2018</span><a href="https://raruto.github.io/google-geolocate">google-geolocate</a><p>Geolocation control for Google Maps.</p></li>
+  <li><span class="airframes__tail">2018</span><a href="https://raruto.github.io/tile-proxy-php">tile-proxy-php</a><p>Slow WMTS server? Cache it in PHP.</p></li>
+  <li><span class="airframes__tail">2018</span><a href="https://raruto.github.io/google-transparency">google-transparency</a><p>Same opacity slider, Google Maps edition.</p></li>
+  <li><span class="airframes__tail">2018</span><a href="https://raruto.github.io/google-geolocate">google-geolocate</a><p>A "you are here" button for Google Maps.</p></li>
 </ul>
 
 <h2 id="cms">CMS &amp; WordPress</h2>
 <p>From the years when "website" meant a CMS and a deadline.</p>
 <ul class="airframes airframes--compact">
-  <li><span class="airframes__tail">2021</span><a href="https://github.com/Raruto/cockpit-honeypot">cockpit-honeypot</a><p>Honeypot addon for Cockpit CMS.</p></li>
-  <li><span class="airframes__tail">2021</span><a href="https://github.com/Raruto/cockpit-extended-forms">cockpit-extended-forms</a><p>A better core Forms module for Cockpit.</p></li>
-  <li><span class="airframes__tail">2021</span><a href="https://github.com/Raruto/cockpit-native-lazy-loading">cockpit-native-lazy-loading</a><p>Native lazy loading for Cockpit.</p></li>
-  <li><span class="airframes__tail">2021</span><a href="https://github.com/Raruto/cockpit-blog">cockpit-blog</a><p>Skeleton repo for Cockpit sites.</p></li>
+  <li><span class="airframes__tail">2021</span><a href="https://github.com/Raruto/cockpit-honeypot">cockpit-honeypot</a><p>Bots fill hidden fields. Cockpit now notices.</p></li>
+  <li><span class="airframes__tail">2021</span><a href="https://github.com/Raruto/cockpit-extended-forms">cockpit-extended-forms</a><p>Cockpit's core Forms module, done better.</p></li>
+  <li><span class="airframes__tail">2021</span><a href="https://github.com/Raruto/cockpit-native-lazy-loading">cockpit-native-lazy-loading</a><p>Native lazy loading for Cockpit. No JS library.</p></li>
+  <li><span class="airframes__tail">2021</span><a href="https://github.com/Raruto/cockpit-blog">cockpit-blog</a><p>Cockpit site skeleton. Clone, rename, ship.</p></li>
   <li><span class="airframes__tail">2020</span><a href="https://github.com/Raruto/iubenda-for-wp">iubenda-for-wp</a><p>Iubenda's policy API, no JavaScript required.</p></li>
-  <li><span class="airframes__tail">2018</span><a href="https://raruto.github.io/wp-devops">wp-devops</a><p>Helper plugin for WordPress developers.</p></li>
-  <li><span class="airframes__tail">2018</span><a href="https://raruto.github.io/wordpress-git">wordpress-git</a><p>Skeleton repo for WordPress sites.</p></li>
+  <li><span class="airframes__tail">2018</span><a href="https://raruto.github.io/wp-devops">wp-devops</a><p>A toolbox plugin for WordPress developers.</p></li>
+  <li><span class="airframes__tail">2018</span><a href="https://raruto.github.io/wordpress-git">wordpress-git</a><p>WordPress site skeleton, kept in Git.</p></li>
 </ul>
 
 <h2 id="museum">Museum</h2>
