@@ -25,6 +25,7 @@ When you touch a page or a post:
 ## Airframe (look & feel)
 - **Theme:** SR-71 + Neocities. Black titanium, white stencil, *NO STEP* red, cockpit amber; starfield, `outset` bevels, 88×31 buttons. Hand-made, no new images.
 - **Palette:** use the variables in `static/assets/css/style.css` (`--ti`, `--panel`, `--seam`, `--text`, `--muted`, `--red`, `--amber`). No hard-coded light greys: they vanish on black.
+- **Motion:** every animation must NOT respects `prefers-reduced-motion`.
 
 ## Radio vocabulary
 Use the on-board names, not brochure synonyms:
