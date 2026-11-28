@@ -82,3 +82,5 @@ footer{text-align:center}
 .airframes--compact li p{font-size:.82em}
 .hangar__bays{display:flex;flex-wrap:wrap;gap:6px;margin:16px 0 8px}
 .hangar__bays a{padding:2px 8px;border:2px outset #3a3f46;background:#0f1012;font:12px Consolas,Monaco,monospace;text-decoration:none;text-transform:uppercase}
+.airframes--log li > a{font:bold 14px/1.35 Verdana,Geneva,sans-serif;overflow-wrap:normal}
+.airframes--log li > a{text-decoration:none}.airframes--log li > a:hover{text-decoration:underline;background:none}

@@ -119,21 +119,16 @@ function renderArchive(entries) {
   const sections = years.map(year => {
     const posts = entries.filter(entry => entry.name.startsWith(year)).map(entry => {
       const month = entry.name.slice(0, 7);
-      return `          <li>
-            <a href="/blog/${escapeHtml(entry.name)}/">${escapeHtml(entry.title)}</a>
-            <div class="blog-archive__meta">
-              <span>${escapeHtml(entry.category)}: <time datetime="${escapeHtml(month)}">${escapeHtml(month)}</time></span>
-            </div>
-          </li>`;
+      return `          <li><span class="airframes__tail"><time datetime="${escapeHtml(month)}">${escapeHtml(month)}</time></span><a href="/blog/${escapeHtml(entry.name)}/">${escapeHtml(entry.title)}</a></li>`;
     }).join('\n');
-    return `  <section class="blog-archive__year" aria-labelledby="year-${escapeHtml(year)}">
+    return `  <section aria-labelledby="year-${escapeHtml(year)}">
     <h2 id="year-${escapeHtml(year)}">${escapeHtml(year)}</h2>
-    <ul class="blog-archive__list">
+    <ul class="airframes airframes--compact airframes--log">
 ${posts}
     </ul>
   </section>`;
   }).join('\n');
-  return `  <nav class="blog-archive__years" aria-label="Browse by year">
+  return `  <nav class="hangar__bays" aria-label="Browse by year">
         ${yearLinks}
   </nav>
 ${sections}`;
@@ -150,7 +145,7 @@ function breadcrumbs(title, isArchive) {
 <nav class="breadcrumbs" aria-label="Breadcrumb">
   <ol>
     <li><a href="/">Home</a></li>
-    ${isArchive ? '' : '<li><a href="/blog/">Blog</a></li>'}
+    ${isArchive ? '' : '<li><a href="/blog/">Flight log</a></li>'}
     <li aria-current="page">${escapeHtml(title)}</li>
   </ol>
 </nav>`;

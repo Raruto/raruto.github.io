@@ -32,7 +32,7 @@ test('builds the Slate site with working homepage, archive, and extensionless ar
     assert.ok(home.indexOf('href="/blog/2026-11/"') < home.indexOf('href="/blog/2026-10/"'));
     assert.doesNotMatch(home, /href="\/blog\/\d{4}-\d{2}\.html"/);
     assert.match(archive, /href="#year-2026"/);
-    assert.match(archive, /Devlog: <time datetime="2026-11">2026-11<\/time>/);
+    assert.match(archive, /<time datetime="2026-11">2026-11<\/time><\/span><a href="\/blog\/2026-11\/">/);
     assert.ok(archive.indexOf('href="/blog/2026-11/"') < archive.indexOf('href="/blog/2026-10/"'));
     assert.match(archive, /href="\/blog\/2026-11\/"/);
     assert.doesNotMatch(archive, /href="\/blog\/\d{4}-\d{2}\.html"/);
