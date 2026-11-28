@@ -1,4 +1,6 @@
+<div class="intro">
 <!-- homepage:readme-intro -->
+</div>
 <style>
   .latest-posts__intro { color: #8d939c; }
   .latest-posts__list { list-style: none; margin: 1.25rem 0; padding: 0; border-top: 1px solid #272b31; }
@@ -23,9 +25,87 @@
 <ul class="airframes">
   <li><span class="airframes__tail">SR-01 &middot; 2012&ndash;now</span><a href="https://github.com/g3w-suite">g3w-suite</a><p>QGIS projects, published to the web. Client, server, Docker, and a growing pile of plugins.</p></li>
   <li><span class="airframes__tail">SR-02 &middot; 2026</span><a href="https://raruto.github.io/leaflet-city-mapper">leaflet-city-mapper</a><p>Leaflet is flat. This one isn't: a small WebGPU 3D engine packaged as a plain <code>L.Layer</code>.</p></li>
-  <li><span class="airframes__tail">SR-03 &middot; 2018</span><a href="https://raruto.github.io/leaflet-elevation">leaflet-elevation</a><p>Throw a track at the map, get the elevation profile back. Drawn with d3.</p></li>
+  <li><span class="airframes__tail">SR-03 &middot; 2018</span><a href="https://raruto.github.io/leaflet-elevation">leaflet-elevation</a><p>Throw a track at the map, get the elevation profile back. Plain SVG and Canvas, no chart library on board.</p></li>
   <li><span class="airframes__tail">SR-04 &middot; 2021</span><a href="https://raruto.github.io/leaflet-rotate">leaflet-rotate</a><p>Leaflet maps don't rotate. These ones do.</p></li>
 </ul>
 <p><a href="/projects/">Full hangar: 42 airframes, sorted by family &rarr;</a></p>
 <h2>Comms</h2>
 <!-- homepage:readme-contacts -->
+<dialog id="brief" class="card" aria-labelledby="brief-title" onclick="if(event.target===this)this.close()">
+  <form method="dialog"><button aria-label="Close card">&times; eject</button></form>
+  <p class="card__tag" id="brief-tag"></p>
+  <h2 id="brief-title"></h2>
+  <p id="brief-body"></p>
+  <dl id="brief-facts"></dl>
+</dialog>
+<script>
+  // Briefing cards for intro and hangar links. Facts checked against GitHub and the debriefs, Nov 2026.
+  const briefs = {
+    'https://www.linkedin.com/in/raruto': {
+      tag: 'Comms', title: 'LinkedIn',
+      body: 'Same pilot, business attire. The career log, minus the starfield and most of the jokes.',
+      facts: [['Rank', 'Software Engineer @ g3w-suite'], ['Profile', '<a href="https://www.linkedin.com/in/raruto">linkedin.com/in/raruto</a>']]
+    },
+    'https://github.com/Raruto': {
+      tag: 'Comms', title: 'GitHub',
+      body: 'Where the code actually lives. Mostly Leaflet plugins, plus a few experiments that never left the hangar.',
+      facts: [['On GitHub since', '2014'], ['Public repos', '60+'], ['Most starred', '<a href="https://github.com/Raruto/leaflet-elevation">leaflet-elevation</a>, <a href="https://github.com/Raruto/leaflet-rotate">leaflet-rotate</a>'], ['Profile', '<a href="https://github.com/Raruto">github.com/Raruto</a>']]
+    },
+    'https://github.com/g3w-suite': {
+      tag: 'Day job', title: 'G3W-SUITE',
+      body: 'Take a QGIS project, publish it as a web map: g3w-admin on the server, g3w-client in the browser, Docker to ship the lot. Most of my brownfield war stories start here.',
+      facts: [['Stack', '<a href="https://github.com/g3w-suite/g3w-admin">django</a> &middot; <a href="https://github.com/g3w-suite/g3w-client">vue</a> &middot; <a href="https://github.com/g3w-suite/g3w-suite-docker">docker</a>'], ['My commits', '1,200+'], ['Website', '<a href="https://g3wsuite.it">g3wsuite.it</a>'], ['Org', '<a href="https://github.com/g3w-suite">github.com/g3w-suite</a>'], ['Debrief', '<a href="/blog/2026-09/">Fake it with shims</a>']]
+    },
+    'https://raruto.github.io/leaflet-city-mapper': {
+      body: 'Leaflet is flat, and switching library felt like cheating. So: a small WebGPU renderer wrapped in a plain L.Layer. Extruded GeoJSON, glTF models, terrain. Your map stays a Leaflet map; it just grows a Z axis.',
+      facts: [['First flight', 'Nov 3, 2026'], ['Shakedown', 'v0.0.8 &rarr; v0.1.2 in two weeks'], ['Demos', '<a href="https://raruto.github.io/leaflet-city-mapper/examples/leaflet-city-mapper.html">Paris</a>, <a href="https://raruto.github.io/leaflet-city-mapper/examples/leaflet-city-mapper-rome.html">Rome</a>, <a href="https://raruto.github.io/leaflet-city-mapper/examples/leaflet-city-mapper-matterhorn.html">Matterhorn</a>'], ['Repo', '<a href="https://github.com/Raruto/leaflet-city-mapper">Raruto/leaflet-city-mapper</a>'], ['Debrief', '<a href="/blog/2026-11/">Another dimension</a>']]
+    },
+    'https://raruto.github.io/leaflet-elevation': {
+      body: 'Drop a GPX, KML, GeoJSON or TCX track on a map, get an interactive elevation profile back. My most-starred airframe.',
+      facts: [['Stars', '280+'], ['Latest', 'v3.0.2, d3 removed, BDD tests'], ['Demo', '<a href="https://raruto.github.io/leaflet-elevation">raruto.github.io/leaflet-elevation</a>'], ['Repo', '<a href="https://github.com/Raruto/leaflet-elevation">Raruto/leaflet-elevation</a>'], ['Debrief', '<a href="/blog/2026-10/">Brownfield, in BDD</a>']]
+    },
+    'https://raruto.github.io/leaflet-rotate': {
+      body: 'Leaflet has no bearing. This adds one: tiles and markers turn with the map, now with pitch and MapLibre-like gestures.',
+      facts: [['Stars', '100+'], ['Latest', 'v0.6.2, Leaflet 2 ready'], ['Demo', '<a href="https://raruto.github.io/leaflet-rotate">raruto.github.io/leaflet-rotate</a>'], ['Repo', '<a href="https://github.com/Raruto/leaflet-rotate">Raruto/leaflet-rotate</a>'], ['Debrief', '<a href="/blog/2026-10/">Pitch and gestures</a>']]
+    },
+    'https://www.npmjs.com/~raruto': {
+      tag: 'Comms', title: 'npm',
+      body: 'Where the Leaflet fleet ships from. One npm install away from a map that rotates, climbs, or grows a third dimension.',
+      facts: [['Packages', '10+'], ['Pick one', '<a href="https://www.npmjs.com/package/leaflet-rotate">leaflet-rotate</a>, <a href="https://www.npmjs.com/package/@raruto/leaflet-elevation">@raruto/leaflet-elevation</a>, <a href="https://www.npmjs.com/package/leaflet-city-mapper">leaflet-city-mapper</a>'], ['Profile', '<a href="https://www.npmjs.com/~raruto">npmjs.com/~raruto</a>']]
+    },
+    'https://profiles.wordpress.org/raruto': {
+      tag: 'Comms', title: 'WordPress',
+      body: 'The WordPress years: plugin code, support threads, and Italian translations for plugins people actually used.',
+      facts: [['Badges', 'Plugin Developer &middot; Translation Contributor'], ['Plugin', '<a href="https://wordpress.org/plugins/local-development/">Local Development</a>'], ['Debrief', '<a href="/blog/2018-07/">WordPress, managed like code</a>'], ['Profile', '<a href="https://profiles.wordpress.org/raruto">profiles.wordpress.org/raruto</a>']]
+    },
+    'https://packagist.org/packages/raruto': {
+      tag: 'Comms', title: 'Packagist',
+      body: 'The PHP shelf. Cockpit CMS add-ons, from a honeypot that eats spam to lazy-loaded editor images.',
+      facts: [['Packages', '5'], ['Pick one', '<a href="https://packagist.org/packages/raruto/cockpit-honeypot">cockpit-honeypot</a>, <a href="https://packagist.org/packages/raruto/cockpit-extended-forms">cockpit-extended-forms</a>'], ['Debrief', '<a href="/blog/2021-01/">Three add-ons hit packagist.org</a>'], ['Profile', '<a href="https://packagist.org/packages/raruto">packagist.org/packages/raruto</a>']]
+    },
+    'https://pypi.org/user/Raruto': {
+      tag: 'Comms', title: 'PyPI',
+      body: 'G3W-SUITE runs on Django, so its plugins ship as Python packages. Time series, charts, Processing, Panoramax, Sentry, even Italian bureaucracy: one pip install each.',
+      facts: [['Packages', '11 g3w-admin plugins'], ['On PyPI since', 'Dec 2022'], ['Pick one', '<a href="https://pypi.org/project/g3w-admin-plugins/">g3w-admin-plugins</a>, <a href="https://pypi.org/project/g3w-admin-portal/">g3w-admin-portal</a>'], ['Profile', '<a href="https://pypi.org/user/Raruto/">pypi.org/user/Raruto</a>']]
+    },
+    'https://pages.github.com': {
+      tag: 'Ground crew', title: 'GitHub Pages',
+      body: 'The runway. Markdown in, HTML out, one small Node script in between, pushed to a repo and served from there. No servers to babysit.',
+      facts: [['Source', '<a href="https://github.com/Raruto/raruto.github.io">Raruto/raruto.github.io</a>'], ['Service', '<a href="https://pages.github.com">pages.github.com</a>']]
+    }
+  };
+  // Every external link on the homepage gets a briefing first; links inside cards and modifier/middle clicks go straight through.
+  document.addEventListener('click', event => {
+    const link = event.target.closest('a[href^="http"]');
+    const brief = link && !link.closest('dialog') && briefs[link.href.replace(/\/$/, '')];
+    if (!brief || event.button || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+    event.preventDefault();
+    const $ = id => document.getElementById(id);
+    const airframe = link.closest('.airframes li');
+    $('brief-tag').innerHTML = airframe ? airframe.querySelector('.airframes__tail').innerHTML : brief.tag;
+    $('brief-title').textContent = brief.title || link.textContent;
+    $('brief-body').textContent = brief.body;
+    $('brief-facts').innerHTML = brief.facts.map(([k, v]) => `<dt>${k}</dt><dd>${v}</dd>`).join('');
+    $('brief').showModal();
+  });
+</script>

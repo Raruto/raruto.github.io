@@ -157,7 +157,7 @@ const CARDS = [
     body: 'Over a decade fighting enterprise maps. Day job: getting QGIS projects to fly on the web.',
     facts: [['Station', '<a href="https://github.com/g3w-suite">g3w-suite</a> &middot; client, server, Docker, plugins'], ['On board since', '2012'], ['Side missions', 'Leaflet plugins, brownfield code'], ['Motto', 'Peace, love, and lean code.']] },
   { id: 'callsign', tag: 'Callsign &middot; Raruto', title: 'This is Raruto.',
-    body: 'Just another human who happens to code. The helmet does most of the work.',
+    body: 'Just another human in the loop. The helmet does most of the work.',
     facts: [['Callsign', 'Raruto'], ['Name', 'Matteo Tosi'], ['Home base', '<a href="https://github.com/Raruto">github.com/Raruto</a>'], ['Flight log', '<a href="/blog/">Debriefs &rarr;</a>']] },
   { id: 'no-step', tag: 'Stencil &middot; 01', title: 'No step',
     body: 'On a real airframe it marks the panels your boot would punch through. Here it marks the parts held together with duct tape. Tread lightly.' },

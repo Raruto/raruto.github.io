@@ -56,7 +56,7 @@ Everything I shipped and didn't delete. Grouped by family, newest first. Some st
   <li><span class="airframes__tail">2019</span><a href="https://raruto.github.io/leaflet-pointable">leaflet-pointable</a><p>Semi-transparent tile overlays that still answer clicks.</p></li>
   <li><span class="airframes__tail">2019</span><a href="https://raruto.github.io/leaflet-transparency">leaflet-transparency</a><p>An opacity slider. That's it.</p></li>
   <li><span class="airframes__tail">2019</span><a href="https://raruto.github.io/leaflet-npm">leaflet-npm</a><p>Leaflet + npm skeleton. Clone, bundle, ship.</p></li>
-  <li><span class="airframes__tail">2018</span><a href="https://raruto.github.io/leaflet-elevation">leaflet-elevation</a><p>Tracks in, elevation profiles out. Drawn with d3.</p></li>
+  <li><span class="airframes__tail">2018</span><a href="https://raruto.github.io/leaflet-elevation">leaflet-elevation</a><p>Tracks in, elevation profiles out. Plain SVG and Canvas, no chart library on board.</p></li>
   <li><span class="airframes__tail">2018</span><a href="https://raruto.github.io/leaflet-pegman">leaflet-pegman</a><p>Drag the pegman, get Street View. Inside Leaflet.</p></li>
   <li><span class="airframes__tail">2018</span><a href="https://raruto.github.io/leaflet-google">leaflet-google</a><p>Google Maps, wrapped for Leaflet.</p></li>
 </ul>
