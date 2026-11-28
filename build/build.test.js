@@ -52,6 +52,7 @@ test('builds the Slate site with working homepage, archive, and extensionless ar
     assert.match(read('thank-you.html'), /Message delivered!/);
     assert.match(read('projects/index.html'), /aria-label="Breadcrumb"[\s\S]*leaflet-kmz/);
     assert.match(home, /href="\/projects\/"/);
+    assert.match(home, /<ul class="comms__links">[\s\S]*<a href="https:\/\/www\.linkedin\.com\/in\/raruto"><span>LinkedIn<\/span>[\s\S]*<\/ul>\s*<p align="right" class="comms__role">Software Engineer @ <a href="https:\/\/github\.com\/g3w-suite">g3w-suite<\/a>/);
     assert.ok(fs.existsSync(path.join(output, 'assets', 'css', 'style.css')));
     assert.ok(fs.existsSync(path.join(output, '.nojekyll')));
     for (const directory of ['examples', 'img']) {

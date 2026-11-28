@@ -19,18 +19,16 @@ Peace, love, and lean code. ✌️
 
 ## Contacts
 
-- linkedin: [https://www.linkedin.com/in/raruto](https://www.linkedin.com/in/raruto)
-- github: [https://github.com/Raruto](https://github.com/Raruto)
-- npm: [https://www.npmjs.com/~raruto](https://www.npmjs.com/~raruto)
-- wordpress: [https://profiles.wordpress.org/raruto](https://profiles.wordpress.org/raruto)
-- packagist: [https://packagist.org/packages/raruto](https://packagist.org/packages/raruto)
-- pypi: [https://pypi.org/user/Raruto/](https://pypi.org/user/Raruto/)
+<ul class="comms__links">
+  <li><a href="https://www.linkedin.com/in/raruto"><span>LinkedIn</span><span aria-hidden="true">&rarr;</span></a></li>
+  <li><a href="https://github.com/Raruto"><span>GitHub</span><span aria-hidden="true">&rarr;</span></a></li>
+  <li><a href="https://www.npmjs.com/~raruto"><span>npm</span><span aria-hidden="true">&rarr;</span></a></li>
+  <li><a href="https://profiles.wordpress.org/raruto"><span>WordPress</span><span aria-hidden="true">&rarr;</span></a></li>
+  <li><a href="https://packagist.org/packages/raruto"><span>Packagist</span><span aria-hidden="true">&rarr;</span></a></li>
+  <li><a href="https://pypi.org/user/Raruto/"><span>PyPI</span><span aria-hidden="true">&rarr;</span></a></li>
+</ul>
 
-<hr style="background: #ccc;">
-
-<p align="right">Software Engineer @ <a href="https://github.com/g3w-suite">g3w-suite</a></p>
-
-<hr style="background: #ccc;">
+<p align="right" class="comms__role">Software Engineer @ <a href="https://github.com/g3w-suite">g3w-suite</a></p>
 
 <!-- <div id="tripetto" style="min-height: 322px;"></div>
 <script src="https://unpkg.com/tripetto-runner-foundation"></script>
