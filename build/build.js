@@ -209,13 +209,15 @@ mermaid.initialize({ startOnLoad: true, securityLevel: 'strict' });
       </section>
     </div>
     <div id="footer_wrap" class="outer">
+      <div class="space-traffic">
+        <button class="space-traveller space-traveller--satellite" type="button" aria-label="Play 3D Pinball: Space Cadet" title="Click me!" onclick="var d=document.getElementById('pinball');d.querySelector('iframe').src='/assets/pinball/';d.showModal()"></button>
+      </div>
       <footer class="inner">
         <p class="ticker"><span>&#9733; under construction since 2016 &#9733; hand-rolled HTML, like it's 1999 &#9733;</span></p>
         <p class="badges" aria-hidden="true"><span>No<br>step</span><span>Mach 3+<br>inside</span><span>Leaflet<br>powered</span><span>Hand<br>coded</span><span>Best viewed<br>@ 85,000 ft</span></p>
         <p>Mach 3 not included. Served by <a href="https://pages.github.com">GitHub Pages</a>.</p>
       </footer>
     </div>
-    <button hidden class="pinball-btn" type="button" onclick="var d=document.getElementById('pinball');d.querySelector('iframe').src='/assets/pinball/';d.showModal()">Insert<br>coin</button>
     <dialog id="pinball" aria-label="3D Pinball: Space Cadet" onclose="this.querySelector('iframe').src='about:blank'">
       <form method="dialog"><button aria-label="Close pinball">&times; eject</button></form>
       <iframe title="3D Pinball: Space Cadet" src="about:blank" onload="this.focus()"></iframe>

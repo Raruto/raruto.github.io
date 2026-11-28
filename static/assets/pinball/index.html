@@ -6,26 +6,30 @@
   <title>3D Pinball: Space Cadet</title>
   <style>
     html,body{margin:0;height:100%;overflow:hidden;background:#000;color:#eef0f2;font:bold 11px/1.2 Verdana,sans-serif}
-    body{display:grid;grid-template-rows:1fr auto;place-items:center}
-    canvas{image-rendering:pixelated;max-width:100vw;max-height:calc(100vh - 64px)}
-    nav{display:flex;flex-wrap:wrap;justify-content:center;gap:6px;padding:8px;user-select:none;-webkit-user-select:none;touch-action:none}
-    button{min-width:72px;height:40px;border:2px outset #666;font:inherit;text-transform:uppercase;color:#fff;background:#141619;cursor:pointer;touch-action:none}
+    body{display:grid;grid-template-rows:minmax(0,1fr) auto;grid-template-columns:minmax(0,1fr);place-items:center}
+    .screen{display:grid;place-items:center;container-type:size;width:100%;height:100%;min-height:0}
+    /* Native table size: 600 x 416. */
+    canvas{display:block;width:min(100cqw,calc(100cqh * 75 / 52));height:auto;aspect-ratio:75/52;image-rendering:pixelated}
+    nav{display:flex;flex-wrap:wrap;justify-content:center;gap:4px;padding:8px;user-select:none;-webkit-user-select:none;touch-action:none}
+    button{min-width:72px;height:56px;padding:4px;border:2px outset #666;font:bold 13px/1.2 Verdana,sans-serif;white-space:nowrap;color:#fff;background:#141619;cursor:pointer;touch-action:none}
     button:active,button.on{border-style:inset}
-    button kbd{display:block;font:9px Verdana,sans-serif;color:#8d939c}
+    button kbd{display:block;margin-top:4px;font:bold 14px/1.2 Consolas,monospace;color:inherit}
     .flip{min-width:96px;background:#d6312b}
     .go{color:#000;background:#f2a93b}
     .go kbd{color:#000}
   </style>
 </head>
 <body>
-  <canvas id="canvas" oncontextmenu="event.preventDefault()"></canvas>
+  <div class="screen">
+    <canvas id="canvas" oncontextmenu="event.preventDefault()"></canvas>
+  </div>
   <nav aria-label="Controls">
-    <button class="flip" data-key="z" data-code="KeyZ" data-kc="90">&#9664; Flip<kbd>Z</kbd></button>
-    <button data-key="x" data-code="KeyX" data-kc="88">Nudge L<kbd>X</kbd></button>
-    <button data-key="ArrowUp" data-code="ArrowUp" data-kc="38">Nudge<kbd>&uarr;</kbd></button>
-    <button class="go" data-key=" " data-code="Space" data-kc="32">Launch<kbd>Space</kbd></button>
-    <button data-key="." data-code="Period" data-kc="190">Nudge R<kbd>.</kbd></button>
-    <button class="flip" data-key="/" data-code="Slash" data-kc="191">Flip &#9654;<kbd>/</kbd></button>
+    <button class="flip" data-key="z" data-code="KeyZ" data-kc="90">Left flipper<kbd>Z</kbd></button>
+    <button data-key="x" data-code="KeyX" data-kc="88">Left bump<kbd>X</kbd></button>
+    <button data-key="ArrowUp" data-code="ArrowUp" data-kc="38">Bottom bump<kbd>&uarr;</kbd></button>
+    <button class="go" data-key=" " data-code="Space" data-kc="32">Plunger<kbd>Space</kbd></button>
+    <button data-key="." data-code="Period" data-kc="190">Right bump<kbd>.</kbd></button>
+    <button class="flip" data-key="/" data-code="Slash" data-kc="191">Right flipper<kbd>/</kbd></button>
     <button data-key="F2" data-code="F2" data-kc="113">New game<kbd>F2</kbd></button>
     <button data-key="F3" data-code="F3" data-kc="114">Pause<kbd>F3</kbd></button>
   </nav>
