@@ -358,7 +358,7 @@ function buildSite({ outputDir = DEFAULT_OUTPUT, siteUrl = process.env.SITE_URL 
   }
 
   // thank-you.html keeps its extension: external form redirects point to it.
-  const rootPages = { 'thank-you.md': 'thank-you.html', 'hangar.md': 'hangar/index.html' };
+  const rootPages = { 'thank-you.md': 'thank-you.html', 'projects.md': 'projects/index.html' };
   for (const [rootPage, output] of Object.entries(rootPages)) {
     const source = path.join(ROOT, rootPage);
     fs.copyFileSync(source, path.join(destination, rootPage));

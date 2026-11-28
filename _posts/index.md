@@ -1,5 +1,5 @@
 ---
-title: Flight log
+title: Blog
 permalink: /blog/
 ---
 

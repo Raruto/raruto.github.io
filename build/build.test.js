@@ -46,8 +46,8 @@ test('builds the Slate site with working homepage, archive, and extensionless ar
     assert.match(codeSample, /class="language-html highlighter-rouge"/);
     assert.match(codeSample, /class="nt"/);
     assert.match(read('thank-you.html'), /Message delivered!/);
-    assert.match(read('hangar/index.html'), /aria-label="Breadcrumb"[\s\S]*leaflet-kmz/);
-    assert.match(home, /href="\/hangar\/"/);
+    assert.match(read('projects/index.html'), /aria-label="Breadcrumb"[\s\S]*leaflet-kmz/);
+    assert.match(home, /href="\/projects\/"/);
     assert.ok(fs.existsSync(path.join(output, 'assets', 'css', 'style.css')));
     assert.ok(fs.existsSync(path.join(output, '.nojekyll')));
     for (const directory of ['examples', 'img']) {

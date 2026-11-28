@@ -1,5 +1,5 @@
 ---
-title: Hangar
+title: Projects
 ---
 
 # Hangar
