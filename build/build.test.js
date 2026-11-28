@@ -26,6 +26,7 @@ test('builds the Slate site with working homepage, archive, and extensionless ar
 
     assert.ok(result.articles > 100);
     assert.match(home, /href="https:\/\/example\.test\/"/);
+    assert.match(home, /<h1 id="project_title"><a href="\/" aria-label="Matteo Tosi home">Matteo Tosi<\/a><\/h1>/);
     assert.match(home, /id="header_wrap"/);
     assert.match(home, /leaflet-city-mapper/);
     assert.equal((home.match(/class="latest-posts__list"/g) || []).length, 1);

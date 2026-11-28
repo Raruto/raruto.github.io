@@ -196,7 +196,7 @@ mermaid.initialize({ startOnLoad: true, securityLevel: 'strict' });
   <body>
     <div id="header_wrap" class="outer">
       <header class="inner">
-        <h1 id="project_title">${escapeHtml(TITLE)}</h1>
+        <h1 id="project_title"><a href="/" aria-label="${escapeHtml(TITLE)} home">${escapeHtml(TITLE)}</a></h1>
         <h2 id="project_tagline">${escapeHtml(TAGLINE)}</h2>
         <a class="profile-avatar" href="https://github.com/Raruto" aria-label="Matteo Tosi on GitHub">
           <img src="https://avatars.githubusercontent.com/u/9614886?s=400" alt="Matteo Tosi" width="150" height="150">

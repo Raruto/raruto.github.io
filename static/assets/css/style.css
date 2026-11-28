@@ -14,6 +14,8 @@ a:focus-visible,summary:focus-visible{outline:2px solid var(--amber);outline-off
 #header_wrap{background:repeating-linear-gradient(90deg,transparent 0 119px,var(--seam) 119px 120px),linear-gradient(#1b1d21,var(--ti));border-bottom:1px solid var(--seam)}
 #header_wrap .inner{padding:64px 10px 40px}
 #project_title{text-transform:uppercase;letter-spacing:.12em;text-shadow:none}
+#project_title a,#project_title a:visited{color:var(--white);text-decoration:none}
+#project_title a:hover,#project_title a:focus{color:var(--white);text-decoration:underline;text-decoration-color:var(--amber)}
 #project_title::after{content:"SWE";display:inline-block;margin-left:.75rem;padding:0 .4em;border:2px solid var(--red);color:var(--red);font-size:.3em;letter-spacing:.15em;vertical-align:middle}
 #project_tagline{color:var(--amber);font:16px/1.5 Consolas,Monaco,monospace;letter-spacing:0;text-transform:none;text-shadow:none;border:0}
 #project_tagline::before{content:"> ";width:auto;height:auto;margin:0;background:none}
@@ -84,3 +86,5 @@ footer{text-align:center}
 .hangar__bays a{padding:2px 8px;border:2px outset #3a3f46;background:#0f1012;font:12px Consolas,Monaco,monospace;text-decoration:none;text-transform:uppercase}
 .airframes--log li > a{font:bold 14px/1.35 Verdana,Geneva,sans-serif;overflow-wrap:normal}
 .airframes--log li > a{text-decoration:none}.airframes--log li > a:hover{text-decoration:underline;background:none}
+.latest-posts__list a,.airframes li > a{text-decoration:none}
+.latest-posts__list a:hover,.airframes li > a:hover{text-decoration:underline;text-decoration-style:solid;background:none}

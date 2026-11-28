@@ -1,6 +1,7 @@
 # Preflight checklist
 
 ## No step zones
+- **Build scripts:** `build/` may be modified when required, including `build/build.js`.
 - **`README.md`:** public homepage. Touch only what is explicitly asked; never alter formatting, links, or add technical docs.
 - **Read-only directories:** never modify, add, remove, or move files in `cdn/` or `static/img/`.
 - **Output:** builds land in `static/`, read-only directories above stay untouched.
