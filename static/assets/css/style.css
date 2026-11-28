@@ -44,7 +44,8 @@ body{font:15px/1.6 Verdana,Geneva,sans-serif;scrollbar-color:var(--red) var(--ti
 body::before,body::after{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;opacity:.65}
 body::before{background-image:radial-gradient(2.2px 2.2px at 20px 75px,var(--white),transparent),radial-gradient(7px 7px at 20px 75px,color-mix(in srgb,var(--white) 16%,transparent),transparent),radial-gradient(1.5px 1.5px at 110px 180px,var(--amber),transparent);background-size:173px 210px}
 body::after{background-image:radial-gradient(3px 3px at 32px 45px,var(--white),transparent),radial-gradient(8px 8px at 32px 45px,color-mix(in srgb,var(--white) 15%,transparent),transparent),radial-gradient(2px 2px at 145px 210px,var(--white),transparent);background-size:397px 430px}
-@media (prefers-reduced-motion:no-preference){body::before,body::after{animation:twinkle 1s ease-in-out infinite alternate}body::after{animation-duration:2.7s;animation-delay:-1.3s}}
+body::before,body::after{animation:twinkle 3s ease-in-out infinite alternate}
+body::after{animation-duration:5s;animation-delay:-2.5s}
 @keyframes twinkle{from{opacity:.08}to{opacity:1}}
 #header_wrap,#main_content_wrap,#footer_wrap{background:transparent;border:0}
 #header_wrap .inner{padding:48px 10px 24px}
