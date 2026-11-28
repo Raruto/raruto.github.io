@@ -4,7 +4,8 @@
     "build": "node build/build.js",
     "test": "node --test",
     "dev": "node --watch-path=build build/dev.js",
-    "devlog": "node build/devlog.js"
+    "devlog": "node build/devlog.js",
+    "hangar": "node build/hangar.js"
   },
   "devDependencies": {
     "@github/copilot": "1.0.112",

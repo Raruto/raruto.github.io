@@ -10,7 +10,9 @@ h2{background:none;border-bottom:1px solid var(--seam);font-size:26px}
 h2::before{content:"";display:inline-block;width:.45em;height:.45em;margin-right:.5em;background:var(--red);vertical-align:middle}
 a{color:var(--amber)}
 a:hover,a:focus{color:#ffd27a}
-a:focus-visible,summary:focus-visible{outline:2px solid var(--amber);outline-offset:2px}
+.link{padding:0;border:0;background:none;color:var(--amber);font:inherit;text-align:left;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:3px;cursor:pointer}
+.link:hover{color:#ffd27a;background:#2a1214}
+a:focus-visible,.link:focus-visible,summary:focus-visible{outline:2px solid var(--amber);outline-offset:2px}
 #header_wrap{background:repeating-linear-gradient(90deg,transparent 0 119px,var(--seam) 119px 120px),linear-gradient(#1b1d21,var(--ti));border-bottom:1px solid var(--seam)}
 #header_wrap .inner{padding:64px 10px 40px}
 #project_title{text-transform:uppercase;letter-spacing:.12em;text-shadow:none}
@@ -108,20 +110,20 @@ footer{text-align:center}
 .airframes li{display:flex;flex-direction:column;padding:12px 14px;background:#0f1012;border:2px outset #3a3f46}
 .airframes li:hover{border-color:var(--amber)}
 .airframes__tail{color:var(--red);font:bold 11px Consolas,Monaco,monospace;letter-spacing:.12em;text-transform:uppercase}
-.airframes li > a{margin:2px 0 4px;font:bold 15px Consolas,Monaco,monospace;overflow-wrap:anywhere}
+.airframes li > :is(a,.link){margin:2px 0 4px;font:bold 15px Consolas,Monaco,monospace;overflow-wrap:anywhere}
 .airframes li p{margin:0;color:var(--muted);font-size:.9em}
 .airframes--compact{grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:8px}
 .airframes--compact li{padding:8px 10px}
-.airframes--compact li > a{font-size:13px}
+.airframes--compact li > :is(a,.link){font-size:13px}
 .airframes--compact li p{font-size:.82em}
 .hangar__bays{display:flex;flex-wrap:wrap;gap:6px;margin:16px 0 8px}
 .hangar__bays a{padding:2px 8px;border:2px outset #3a3f46;background:#0f1012;font:12px Consolas,Monaco,monospace;text-decoration:none;text-transform:uppercase}
-.airframes--log li > a{font:bold 14px/1.35 Verdana,Geneva,sans-serif;overflow-wrap:normal}
-.airframes--log li > a{text-decoration:none}.airframes--log li > a:hover{text-decoration:underline;background:none}
-.latest-posts__list a,.airframes li > a{text-decoration:none}
+.airframes--log li > :is(a,.link){font:bold 14px/1.35 Verdana,Geneva,sans-serif;overflow-wrap:normal}
+.airframes--log li > :is(a,.link){text-decoration:none}.airframes--log li > :is(a,.link):hover{text-decoration:underline;background:none}
+.latest-posts__list a,.airframes li > :is(a,.link){text-decoration:none}
 .airframes li{position:relative}
-.airframes li > a::after{content:"";position:absolute;inset:0}
+.airframes li > :is(a,.link)::after{content:"";position:absolute;inset:0}
 .airframes li:focus-within{border-color:var(--amber)}
 .latest-posts__list a:hover{text-decoration:underline;background:none}
-.airframes li > a:hover{text-decoration:none;background:none}
+.airframes li > :is(a,.link):hover{text-decoration:none;background:none}
 #pinball{position:fixed;inset:0;width:100%;height:100%;max-width:none;max-height:none;margin:0;padding:0;border:0;overflow:hidden;background:#000}#pinball::backdrop{background:#000}#pinball iframe{width:100%;height:100%;border:0;display:block}#pinball form{position:absolute;top:8px;right:8px;margin:0;padding:0;background:none;border:0}#pinball form button{border:2px outset #666;font:bold 11px Verdana,sans-serif;text-transform:uppercase;color:#fff;background:var(--red);cursor:pointer}

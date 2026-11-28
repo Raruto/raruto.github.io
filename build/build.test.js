@@ -30,15 +30,22 @@ test('builds the Slate site with working homepage, archive, and extensionless ar
     }
     assert.ok(result.articles > 100);
     assert.match(home, /href="https:\/\/example\.test\/"/);
-    assert.match(home, /<h1 id="project_title"><a href="\/" aria-label="Matteo Tosi home">Matteo Tosi<\/a><button class="swe"[^>]*onclick="document\.getElementById\('pilot'\)\.showModal\(\)">SWE<\/button><\/h1>/);
-    assert.match(home, /<dialog id="pilot" class="card"[\s\S]*Software Engineer @ g3w-suite[\s\S]*<\/dialog>/);
+    assert.match(home, /<h1 id="project_title"><a href="\/" aria-label="Matteo Tosi home">Matteo Tosi<\/a><button class="swe"[^>]*commandfor="pilot" command="show-modal">SWE<\/button><\/h1>/);
+    assert.match(home, /<dialog id="pilot" class="card"[^>]*closedby="any"[\s\S]*Software Engineer @ g3w-suite[\s\S]*<\/dialog>/);
     assert.match(home, /<div class="intro">[\s\S]*This is Raruto\.[\s\S]*<\/div>/);
-    assert.match(home, /<dialog id="brief" class="card"[\s\S]*id="brief-facts"/);
-    assert.match(home, /closest\('a\[href\^="http"\]'\)/);
-    for (const id of ['callsign', 'no-step', 'mach-3', 'leaflet', 'hand-coded', 'best-viewed']) {
-      assert.match(home, new RegExp(`onclick="document\\.getElementById\\('${id}'\\)\\.showModal\\(\\)"`));
+    for (const id of ['callsign', 'no-step', 'mach-3', 'leaflet', 'hand-coded', 'best-viewed', 'ground-crew']) {
+      assert.match(home, new RegExp(`commandfor="${id}" command="show-modal"`));
       assert.match(home, new RegExp(`<dialog id="${id}" class="card"`));
     }
+    // Site rule: on pages (not debriefs), external links only live inside cards.
+    const projects = read('projects/index.html');
+    for (const page of [home, projects, archive, read('thank-you.html')]) {
+      const outsideCards = page.replace(/<dialog[\s\S]*?<\/dialog>|<!--[\s\S]*?-->/g, '');
+      assert.doesNotMatch(outsideCards, /<a href="https?:\/\/(?!example\.test\/|raruto\.github\.io\/")[^"]*"/);
+      assert.doesNotMatch(page, /onclick=/);
+    }
+    assert.match(projects, /<button type="button" class="link" commandfor="airframe-raruto-github-io-leaflet-kmz" command="show-modal">leaflet-kmz<\/button>/);
+    assert.match(projects, /<dialog id="airframe-raruto-github-io-leaflet-kmz"[\s\S]*?href="https:\/\/github\.com\/Raruto\/leaflet-kmz"/);
     assert.match(home, /id="header_wrap"/);
     assert.match(home, /leaflet-city-mapper/);
     assert.equal((home.match(/class="latest-posts__list"/g) || []).length, 1);
@@ -59,8 +66,10 @@ test('builds the Slate site with working homepage, archive, and extensionless ar
     assert.match(codeSample, /class="nt"/);
     assert.match(read('thank-you.html'), /Message delivered!/);
     assert.match(read('projects/index.html'), /aria-label="Breadcrumb"[\s\S]*leaflet-kmz/);
+    assert.match(home, /Full hangar: \d+ airframes, sorted by family/);
+    assert.doesNotMatch(home, /hangar:count/);
     assert.match(home, /href="\/projects\/"/);
-    assert.match(home, /<ul class="comms__links">[\s\S]*<a href="https:\/\/www\.linkedin\.com\/in\/raruto"><span>LinkedIn<\/span>[\s\S]*<\/ul>\s*<p align="right" class="comms__role">Software Engineer @ <a href="https:\/\/github\.com\/g3w-suite">g3w-suite<\/a>/);
+    assert.match(home, /<ul class="comms__links">[\s\S]*<button type="button" class="link" commandfor="brief-linkedin-com-in-raruto" command="show-modal"><span>LinkedIn<\/span>[\s\S]*<\/ul>\s*<p align="right" class="comms__role">Software Engineer @ <button type="button" class="link" commandfor="brief-github-com-g3w-suite" command="show-modal">g3w-suite<\/button>/);
     assert.ok(fs.existsSync(path.join(output, 'assets', 'css', 'style.css')));
     assert.ok(fs.existsSync(path.join(output, '.nojekyll')));
     for (const directory of ['examples', 'img']) {

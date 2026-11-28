@@ -1,0 +1,228 @@
+{
+  "https://raruto.github.io/leaflet-city-mapper": {
+    "body": "Leaflet is flat, and switching library felt like cheating. So: a small WebGPU renderer wrapped in a plain L.Layer. Extruded GeoJSON, glTF models, terrain. Your map stays a Leaflet map; it just grows a Z axis.",
+    "facts": [
+      [
+        "First flight",
+        "Nov 3, 2026"
+      ],
+      [
+        "Shakedown",
+        "v0.0.8 &rarr; v0.1.2 in two weeks"
+      ],
+      [
+        "Demos",
+        "<a href=\"https://raruto.github.io/leaflet-city-mapper/examples/leaflet-city-mapper.html\">Paris</a>, <a href=\"https://raruto.github.io/leaflet-city-mapper/examples/leaflet-city-mapper-rome.html\">Rome</a>, <a href=\"https://raruto.github.io/leaflet-city-mapper/examples/leaflet-city-mapper-matterhorn.html\">Matterhorn</a>"
+      ],
+      [
+        "Debrief",
+        "<a href=\"/blog/2026-11/\">Another dimension</a>"
+      ]
+    ]
+  },
+  "https://raruto.github.io/leaflet-rotate": {
+    "body": "Leaflet has no bearing. This adds one: tiles and markers turn with the map, now with pitch and MapLibre-like gestures.",
+    "facts": [
+      [
+        "Lately",
+        "Leaflet 2 ready"
+      ],
+      [
+        "Debrief",
+        "<a href=\"/blog/2026-10/\">Pitch and gestures</a>"
+      ]
+    ]
+  },
+  "https://raruto.github.io/leaflet-elevation": {
+    "body": "Drop a GPX, KML, GeoJSON or TCX track on a map, get an interactive elevation profile back. My most-starred airframe.",
+    "facts": [
+      [
+        "Lately",
+        "d3 removed, BDD tests"
+      ],
+      [
+        "Debrief",
+        "<a href=\"/blog/2026-10/\">Brownfield, in BDD</a>"
+      ]
+    ]
+  },
+  "https://www.linkedin.com/in/raruto": {
+    "tag": "Comms",
+    "title": "LinkedIn",
+    "body": "Same pilot, business attire. The career log, minus the starfield and most of the jokes.",
+    "facts": [
+      [
+        "Rank",
+        "Software Engineer @ g3w-suite"
+      ],
+      [
+        "Profile",
+        "<a href=\"https://www.linkedin.com/in/raruto\">linkedin.com/in/raruto</a>"
+      ]
+    ]
+  },
+  "https://github.com/Raruto": {
+    "tag": "Comms",
+    "title": "GitHub",
+    "body": "Where the code actually lives. Mostly Leaflet plugins, plus a few experiments that never left the hangar.",
+    "facts": [
+      [
+        "On GitHub since",
+        "2014"
+      ],
+      [
+        "Public repos",
+        "60+"
+      ],
+      [
+        "Most starred",
+        "<a href=\"https://github.com/Raruto/leaflet-elevation\">leaflet-elevation</a>, <a href=\"https://github.com/Raruto/leaflet-rotate\">leaflet-rotate</a>"
+      ],
+      [
+        "Profile",
+        "<a href=\"https://github.com/Raruto\">github.com/Raruto</a>"
+      ]
+    ]
+  },
+  "https://github.com/Raruto?tab=repositories": {
+    "tag": "Hangar",
+    "title": "Full radar",
+    "body": "Every public repo, including the ones that never got a hangar slot.",
+    "facts": [
+      [
+        "Public repos",
+        "60+"
+      ],
+      [
+        "Radar",
+        "<a href=\"https://github.com/Raruto?tab=repositories\">github.com/Raruto?tab=repositories</a>"
+      ]
+    ]
+  },
+  "https://github.com/g3w-suite": {
+    "tag": "Day job",
+    "title": "G3W-SUITE",
+    "body": "Take a QGIS project, publish it as a web map: g3w-admin on the server, g3w-client in the browser, Docker to ship the lot. Most of my brownfield war stories start here.",
+    "facts": [
+      [
+        "My commits",
+        "1,200+"
+      ],
+      [
+        "Website",
+        "<a href=\"https://g3wsuite.it\">g3wsuite.it</a>"
+      ],
+      [
+        "Org",
+        "<a href=\"https://github.com/g3w-suite\">github.com/g3w-suite</a>"
+      ],
+      [
+        "Debrief",
+        "<a href=\"/blog/2026-09/\">Fake it with shims</a>"
+      ]
+    ]
+  },
+  "https://www.npmjs.com/~raruto": {
+    "tag": "Comms",
+    "title": "npm",
+    "body": "Where the Leaflet fleet ships from. One npm install away from a map that rotates, climbs, or grows a third dimension.",
+    "facts": [
+      [
+        "Packages",
+        "10+"
+      ],
+      [
+        "Pick one",
+        "<a href=\"https://www.npmjs.com/package/leaflet-rotate\">leaflet-rotate</a>, <a href=\"https://www.npmjs.com/package/@raruto/leaflet-elevation\">@raruto/leaflet-elevation</a>, <a href=\"https://www.npmjs.com/package/leaflet-city-mapper\">leaflet-city-mapper</a>"
+      ],
+      [
+        "Profile",
+        "<a href=\"https://www.npmjs.com/~raruto\">npmjs.com/~raruto</a>"
+      ]
+    ]
+  },
+  "https://profiles.wordpress.org/raruto": {
+    "tag": "Comms",
+    "title": "WordPress",
+    "body": "The WordPress years: plugin code, support threads, and Italian translations for plugins people actually used.",
+    "facts": [
+      [
+        "Badges",
+        "Plugin Developer &middot; Translation Contributor"
+      ],
+      [
+        "Plugin",
+        "<a href=\"https://wordpress.org/plugins/local-development/\">Local Development</a>"
+      ],
+      [
+        "Debrief",
+        "<a href=\"/blog/2018-07/\">WordPress, managed like code</a>"
+      ],
+      [
+        "Profile",
+        "<a href=\"https://profiles.wordpress.org/raruto\">profiles.wordpress.org/raruto</a>"
+      ]
+    ]
+  },
+  "https://packagist.org/packages/raruto": {
+    "tag": "Comms",
+    "title": "Packagist",
+    "body": "The PHP shelf. Cockpit CMS add-ons, from a honeypot that eats spam to lazy-loaded editor images.",
+    "facts": [
+      [
+        "Packages",
+        "5"
+      ],
+      [
+        "Pick one",
+        "<a href=\"https://packagist.org/packages/raruto/cockpit-honeypot\">cockpit-honeypot</a>, <a href=\"https://packagist.org/packages/raruto/cockpit-extended-forms\">cockpit-extended-forms</a>"
+      ],
+      [
+        "Debrief",
+        "<a href=\"/blog/2021-01/\">Three add-ons hit packagist.org</a>"
+      ],
+      [
+        "Profile",
+        "<a href=\"https://packagist.org/packages/raruto\">packagist.org/packages/raruto</a>"
+      ]
+    ]
+  },
+  "https://pypi.org/user/Raruto": {
+    "tag": "Comms",
+    "title": "PyPI",
+    "body": "G3W-SUITE runs on Django, so its plugins ship as Python packages. Time series, charts, Processing, Panoramax, Sentry, even Italian bureaucracy: one pip install each.",
+    "facts": [
+      [
+        "Packages",
+        "11"
+      ],
+      [
+        "On PyPI since",
+        "Dec 2022"
+      ],
+      [
+        "Pick one",
+        "<a href=\"https://pypi.org/project/g3w-admin-plugins/\">g3w-admin-plugins</a>, <a href=\"https://pypi.org/project/g3w-admin-qtimeseries/\">g3w-admin-qtimeseries</a>, <a href=\"https://pypi.org/project/g3w-admin-processing/\">g3w-admin-processing</a>"
+      ],
+      [
+        "Profile",
+        "<a href=\"https://pypi.org/user/Raruto/\">pypi.org/user/Raruto</a>"
+      ]
+    ]
+  },
+  "https://pages.github.com": {
+    "tag": "Ground crew",
+    "title": "GitHub Pages",
+    "body": "The runway. Markdown in, HTML out, one small Node script in between, pushed to a repo and served from there. No servers to babysit.",
+    "facts": [
+      [
+        "Source",
+        "<a href=\"https://github.com/Raruto/raruto.github.io\">Raruto/raruto.github.io</a>"
+      ],
+      [
+        "Service",
+        "<a href=\"https://pages.github.com\">pages.github.com</a>"
+      ]
+    ]
+  }
+}

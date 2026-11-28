@@ -1,10 +1,11 @@
-name: Monthly devlog and Pages
+name: Monthly devlog, nightly hangar and Pages
 
 on:
   push:
     branches: [master]
   schedule:
     - cron: '15 8 * * 1'
+    - cron: '30 2 * * *'
   workflow_dispatch:
 
 permissions:
@@ -29,8 +30,21 @@ jobs:
       - run: npm ci
       - name: Check site and devlog generators
         run: npm test
-      - name: Update monthly devlogs with the previous week's activity
+      - name: Refresh hangar facts (stars, releases, packages)
         if: github.event_name != 'push'
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          npm run hangar
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add build/hangar.json
+          if ! git diff --cached --quiet; then
+            git commit -m "Refresh hangar facts"
+            git push
+          fi
+      - name: Update monthly devlogs with the previous week's activity
+        if: github.event_name == 'workflow_dispatch' || github.event.schedule == '15 8 * * 1'
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           COPILOT_GITHUB_TOKEN: ${{ secrets.COPILOT_GITHUB_TOKEN }}

@@ -1,0 +1,926 @@
+{
+  "https://github.com/Raruto/cockpit-blog": {
+    "facts": [
+      [
+        "Stack",
+        "PHP &middot; MIT"
+      ],
+      [
+        "Repo",
+        "<a href=\"https://github.com/Raruto/cockpit-blog\">Raruto/cockpit-blog</a>"
+      ]
+    ]
+  },
+  "https://github.com/Raruto/cockpit-extended-forms": {
+    "facts": [
+      [
+        "Stack",
+        "PHP &middot; MIT"
+      ],
+      [
+        "Latest",
+        "0.0.6"
+      ],
+      [
+        "Install",
+        "<a href=\"https://packagist.org/packages/raruto/cockpit-extended-forms\">composer require raruto/cockpit-extended-forms</a>"
+      ],
+      [
+        "Repo",
+        "<a href=\"https://github.com/Raruto/cockpit-extended-forms\">Raruto/cockpit-extended-forms</a>"
+      ]
+    ]
+  },
+  "https://github.com/Raruto/cockpit-honeypot": {
+    "facts": [
+      [
+        "Stack",
+        "PHP &middot; MIT"
+      ],
+      [
+        "Latest",
+        "0.0.2"
+      ],
+      [
+        "Install",
+        "<a href=\"https://packagist.org/packages/raruto/cockpit-honeypot\">composer require raruto/cockpit-honeypot</a>"
+      ],
+      [
+        "Repo",
+        "<a href=\"https://github.com/Raruto/cockpit-honeypot\">Raruto/cockpit-honeypot</a>"
+      ]
+    ]
+  },
+  "https://github.com/Raruto/cockpit-native-lazy-loading": {
+    "facts": [
+      [
+        "Stack",
+        "JavaScript &middot; MIT"
+      ],
+      [
+        "Latest",
+        "0.0.3"
+      ],
+      [
+        "Install",
+        "<a href=\"https://packagist.org/packages/raruto/cockpit-native-lazy-loading\">composer require raruto/cockpit-native-lazy-loading</a>"
+      ],
+      [
+        "Repo",
+        "<a href=\"https://github.com/Raruto/cockpit-native-lazy-loading\">Raruto/cockpit-native-lazy-loading</a>"
+      ]
+    ]
+  },
+  "https://github.com/Raruto/iubenda-for-wp": {
+    "facts": [
+      [
+        "Stack",
+        "PHP &middot; GPL-3.0"
+      ],
+      [
+        "Repo",
+        "<a href=\"https://github.com/Raruto/iubenda-for-wp\">Raruto/iubenda-for-wp</a>"
+      ]
+    ]
+  },
+  "https://github.com/g3w-suite/g3w-admin": {
+    "facts": [
+      [
+        "Stars",
+        "47"
+      ],
+      [
+        "Stack",
+        "JavaScript &middot; MPL-2.0"
+      ],
+      [
+        "Latest",
+        "v4.0.0-beta.0"
+      ],
+      [
+        "Repo",
+        "<a href=\"https://github.com/g3w-suite/g3w-admin\">g3w-suite/g3w-admin</a>"
+      ]
+    ]
+  },
+  "https://github.com/g3w-suite/g3w-admin-authjwt": {
+    "facts": [
+      [
+        "Stack",
+        "Python &middot; MPL-2.0"
+      ],
+      [
+        "Latest",
+        "v0.0.3"
+      ],
+      [
+        "Install",
+        "<a href=\"https://pypi.org/project/g3w-admin-authjwt/\">pip install g3w-admin-authjwt</a>"
+      ],
+      [
+        "Repo",
+        "<a href=\"https://github.com/g3w-suite/g3w-admin-authjwt\">g3w-suite/g3w-admin-authjwt</a>"
+      ]
+    ]
+  },
+  "https://github.com/g3w-suite/g3w-admin-cdu": {
+    "facts": [
+      [
+        "Stack",
+        "Python &middot; MIT"
+      ],
+      [
+        "Repo",
+        "<a href=\"https://github.com/g3w-suite/g3w-admin-cdu\">g3w-suite/g3w-admin-cdu</a>"
+      ]
+    ]
+  },
+  "https://github.com/g3w-suite/g3w-admin-filemanager": {
+    "facts": [
+      [
+        "Stack",
+        "JavaScript &middot; MPL-2.0"
+      ],
+      [
+        "Latest",
+        "v0.0.1"
+      ],
+      [
+        "Install",
+        "<a href=\"https://pypi.org/project/g3w-admin-filemanager/\">pip install g3w-admin-filemanager</a>"
+      ],
+      [
+        "Repo",
+        "<a href=\"https://github.com/g3w-suite/g3w-admin-filemanager\">g3w-suite/g3w-admin-filemanager</a>"
+      ]
+    ]
+  },
+  "https://github.com/g3w-suite/g3w-admin-panoramax": {
+    "facts": [
+      [
+        "Stack",
+        "JavaScript &middot; MPL-2.0"
+      ],
+      [
+        "Latest",
+        "v0.0.1"
+      ],
+      [
+        "Install",
+        "<a href=\"https://pypi.org/project/g3w-admin-panoramax/\">pip install g3w-admin-panoramax</a>"
+      ],
+      [
+        "Repo",
+        "<a href=\"https://github.com/g3w-suite/g3w-admin-panoramax\">g3w-suite/g3w-admin-panoramax</a>"
+      ]
+    ]
+  },
+  "https://github.com/g3w-suite/g3w-admin-pdnd": {
+    "facts": [
+      [
+        "Stack",
+        "Python &middot; MIT"
+      ],
+      [
+        "Latest",
+        "v2.0.1"
+      ],
+      [
+        "Install",
+        "<a href=\"https://pypi.org/project/g3w-admin-pdnd/\">pip install g3w-admin-pdnd</a>"
+      ],
+      [
+        "Repo",
+        "<a href=\"https://github.com/g3w-suite/g3w-admin-pdnd\">g3w-suite/g3w-admin-pdnd</a>"
+      ]
+    ]
+  },
+  "https://github.com/g3w-suite/g3w-admin-plugins": {
+    "facts": [
+      [
+        "Stack",
+        "Python &middot; MPL-2.0"
+      ],
+      [
+        "Latest",
+        "v0.0.3"
+      ],
+      [
+        "Install",
+        "<a href=\"https://pypi.org/project/g3w-admin-plugins/\">pip install g3w-admin-plugins</a>"
+      ],
+      [
+        "Repo",
+        "<a href=\"https://github.com/g3w-suite/g3w-admin-plugins\">g3w-suite/g3w-admin-plugins</a>"
+      ]
+    ]
+  },
+  "https://github.com/g3w-suite/g3w-admin-portal": {
+    "facts": [
+      [
+        "Stack",
+        "Python &middot; MPL-2.0"
+      ],
+      [
+        "Latest",
+        "v5.0.1"
+      ],
+      [
+        "Install",
+        "<a href=\"https://pypi.org/project/g3w-admin-portal/\">pip install g3w-admin-portal</a>"
+      ],
+      [
+        "Repo",
+        "<a href=\"https://github.com/g3w-suite/g3w-admin-portal\">g3w-suite/g3w-admin-portal</a>"
+      ]
+    ]
+  },
+  "https://github.com/g3w-suite/g3w-admin-processing": {
+    "facts": [
+      [
+        "Stack",
+        "Python &middot; MPL-2.0"
+      ],
+      [
+        "Latest",
+        "v2.0.5"
+      ],
+      [
+        "Install",
+        "<a href=\"https://pypi.org/project/g3w-admin-processing/\">pip install g3w-admin-processing</a>"
+      ],
+      [
+        "Repo",
+        "<a href=\"https://github.com/g3w-suite/g3w-admin-processing\">g3w-suite/g3w-admin-processing</a>"
+      ]
+    ]
+  },
+  "https://github.com/g3w-suite/g3w-admin-ps-timeseries": {
+    "facts": [
+      [
+        "Stack",
+        "Python &middot; MPL-2.0"
+      ],
+      [
+        "Latest",
+        "v1.0.0-beta.3"
+      ],
+      [
+        "Install",
+        "<a href=\"https://pypi.org/project/g3w-admin-ps-timeseries/\">pip install g3w-admin-ps-timeseries</a>"
+      ],
+      [
+        "Repo",
+        "<a href=\"https://github.com/g3w-suite/g3w-admin-ps-timeseries\">g3w-suite/g3w-admin-ps-timeseries</a>"
+      ]
+    ]
+  },
+  "https://github.com/g3w-suite/g3w-admin-qplotly": {
+    "facts": [
+      [
+        "Stack",
+        "Python &middot; MPL-2.0"
+      ],
+      [
+        "Latest",
+        "v0.0.2"
+      ],
+      [
+        "Install",
+        "<a href=\"https://pypi.org/project/g3w-admin-qplotly/\">pip install g3w-admin-qplotly</a>"
+      ],
+      [
+        "Repo",
+        "<a href=\"https://github.com/g3w-suite/g3w-admin-qplotly\">g3w-suite/g3w-admin-qplotly</a>"
+      ]
+    ]
+  },
+  "https://github.com/g3w-suite/g3w-admin-qtimeseries": {
+    "facts": [
+      [
+        "Stack",
+        "JavaScript &middot; MPL-2.0"
+      ],
+      [
+        "Latest",
+        "v0.0.1"
+      ],
+      [
+        "Install",
+        "<a href=\"https://pypi.org/project/g3w-admin-qtimeseries/\">pip install g3w-admin-qtimeseries</a>"
+      ],
+      [
+        "Repo",
+        "<a href=\"https://github.com/g3w-suite/g3w-admin-qtimeseries\">g3w-suite/g3w-admin-qtimeseries</a>"
+      ]
+    ]
+  },
+  "https://github.com/g3w-suite/g3w-admin-sentry-monitor": {
+    "facts": [
+      [
+        "Stack",
+        "Python &middot; MPL-2.0"
+      ],
+      [
+        "Latest",
+        "v0.0.2"
+      ],
+      [
+        "Install",
+        "<a href=\"https://pypi.org/project/g3w-admin-sentry-monitor/\">pip install g3w-admin-sentry-monitor</a>"
+      ],
+      [
+        "Repo",
+        "<a href=\"https://github.com/g3w-suite/g3w-admin-sentry-monitor\">g3w-suite/g3w-admin-sentry-monitor</a>"
+      ]
+    ]
+  },
+  "https://github.com/g3w-suite/g3w-client": {
+    "facts": [
+      [
+        "Stars",
+        "25"
+      ],
+      [
+        "Stack",
+        "JavaScript &middot; MPL-2.0"
+      ],
+      [
+        "Latest",
+        "v4.1.6"
+      ],
+      [
+        "Repo",
+        "<a href=\"https://github.com/g3w-suite/g3w-client\">g3w-suite/g3w-client</a>"
+      ]
+    ]
+  },
+  "https://github.com/g3w-suite/g3w-suite-demo-projects": {
+    "facts": [
+      [
+        "Stack",
+        "MPL-2.0"
+      ],
+      [
+        "Repo",
+        "<a href=\"https://github.com/g3w-suite/g3w-suite-demo-projects\">g3w-suite/g3w-suite-demo-projects</a>"
+      ]
+    ]
+  },
+  "https://github.com/g3w-suite/g3w-suite-docker": {
+    "facts": [
+      [
+        "Stars",
+        "43"
+      ],
+      [
+        "Stack",
+        "HTML"
+      ],
+      [
+        "Repo",
+        "<a href=\"https://github.com/g3w-suite/g3w-suite-docker\">g3w-suite/g3w-suite-docker</a>"
+      ]
+    ]
+  },
+  "https://github.com/g3w-suite/g3w-suite.github.io": {
+    "facts": [
+      [
+        "Stack",
+        "JavaScript &middot; MPL-2.0"
+      ],
+      [
+        "Repo",
+        "<a href=\"https://github.com/g3w-suite/g3w-suite.github.io\">g3w-suite/g3w-suite.github.io</a>"
+      ]
+    ]
+  },
+  "https://raruto.github.io/IlMagnifico": {
+    "facts": [
+      [
+        "Stack",
+        "Java"
+      ],
+      [
+        "Demo",
+        "<a href=\"https://raruto.github.io/IlMagnifico\">raruto.github.io/IlMagnifico</a>"
+      ],
+      [
+        "Repo",
+        "<a href=\"https://github.com/Raruto/IlMagnifico\">Raruto/IlMagnifico</a>"
+      ]
+    ]
+  },
+  "https://raruto.github.io/google-geolocate": {
+    "facts": [
+      [
+        "Stack",
+        "JavaScript &middot; GPL-3.0"
+      ],
+      [
+        "Latest",
+        "0.0.1"
+      ],
+      [
+        "Demo",
+        "<a href=\"https://raruto.github.io/google-geolocate\">raruto.github.io/google-geolocate</a>"
+      ],
+      [
+        "Repo",
+        "<a href=\"https://github.com/Raruto/google-geolocate\">Raruto/google-geolocate</a>"
+      ]
+    ]
+  },
+  "https://raruto.github.io/google-transparency": {
+    "facts": [
+      [
+        "Stack",
+        "JavaScript"
+      ],
+      [
+        "Latest",
+        "0.0.1"
+      ],
+      [
+        "Demo",
+        "<a href=\"https://raruto.github.io/google-transparency\">raruto.github.io/google-transparency</a>"
+      ],
+      [
+        "Repo",
+        "<a href=\"https://github.com/Raruto/google-transparency\">Raruto/google-transparency</a>"
+      ]
+    ]
+  },
+  "https://raruto.github.io/leaflet-city-mapper": {
+    "facts": [
+      [
+        "Stack",
+        "JavaScript &middot; GPL-3.0"
+      ],
+      [
+        "Latest",
+        "v0.1.2"
+      ],
+      [
+        "Install",
+        "<a href=\"https://www.npmjs.com/package/leaflet-city-mapper\">npm i leaflet-city-mapper</a>"
+      ],
+      [
+        "Demo",
+        "<a href=\"https://raruto.github.io/leaflet-city-mapper\">raruto.github.io/leaflet-city-mapper</a>"
+      ],
+      [
+        "Repo",
+        "<a href=\"https://github.com/Raruto/leaflet-city-mapper\">Raruto/leaflet-city-mapper</a>"
+      ]
+    ]
+  },
+  "https://raruto.github.io/leaflet-control-layers-inline": {
+    "facts": [
+      [
+        "Stack",
+        "JavaScript &middot; GPL-3.0"
+      ],
+      [
+        "Latest",
+        "v0.2.2"
+      ],
+      [
+        "Install",
+        "<a href=\"https://www.npmjs.com/package/leaflet-control-layers-inline\">npm i leaflet-control-layers-inline</a>"
+      ],
+      [
+        "Demo",
+        "<a href=\"https://raruto.github.io/leaflet-control-layers-inline\">raruto.github.io/leaflet-control-layers-inline</a>"
+      ],
+      [
+        "Repo",
+        "<a href=\"https://github.com/Raruto/leaflet-control-layers-inline\">Raruto/leaflet-control-layers-inline</a>"
+      ]
+    ]
+  },
+  "https://raruto.github.io/leaflet-edit-osm": {
+    "facts": [
+      [
+        "Stack",
+        "JavaScript &middot; GPL-3.0"
+      ],
+      [
+        "Latest",
+        "v0.2.3"
+      ],
+      [
+        "Install",
+        "<a href=\"https://www.npmjs.com/package/@raruto/leaflet-edit-osm\">npm i @raruto/leaflet-edit-osm</a>"
+      ],
+      [
+        "Demo",
+        "<a href=\"https://raruto.github.io/leaflet-edit-osm\">raruto.github.io/leaflet-edit-osm</a>"
+      ],
+      [
+        "Repo",
+        "<a href=\"https://github.com/Raruto/leaflet-edit-osm\">Raruto/leaflet-edit-osm</a>"
+      ]
+    ]
+  },
+  "https://raruto.github.io/leaflet-elevation": {
+    "facts": [
+      [
+        "Stars",
+        "288"
+      ],
+      [
+        "Stack",
+        "JavaScript &middot; GPL-3.0"
+      ],
+      [
+        "Latest",
+        "v3.0.2"
+      ],
+      [
+        "Install",
+        "<a href=\"https://www.npmjs.com/package/@raruto/leaflet-elevation\">npm i @raruto/leaflet-elevation</a>"
+      ],
+      [
+        "Demo",
+        "<a href=\"https://raruto.github.io/leaflet-elevation\">raruto.github.io/leaflet-elevation</a>"
+      ],
+      [
+        "Repo",
+        "<a href=\"https://github.com/Raruto/leaflet-elevation\">Raruto/leaflet-elevation</a>"
+      ]
+    ]
+  },
+  "https://raruto.github.io/leaflet-gesture-handling": {
+    "facts": [
+      [
+        "Stars",
+        "12"
+      ],
+      [
+        "Stack",
+        "JavaScript &middot; GPL-3.0"
+      ],
+      [
+        "Latest",
+        "v1.6.3"
+      ],
+      [
+        "Install",
+        "<a href=\"https://www.npmjs.com/package/@raruto/leaflet-gesture-handling\">npm i @raruto/leaflet-gesture-handling</a>"
+      ],
+      [
+        "Demo",
+        "<a href=\"https://raruto.github.io/leaflet-gesture-handling\">raruto.github.io/leaflet-gesture-handling</a>"
+      ],
+      [
+        "Repo",
+        "<a href=\"https://github.com/Raruto/leaflet-gesture-handling\">Raruto/leaflet-gesture-handling</a>"
+      ]
+    ]
+  },
+  "https://raruto.github.io/leaflet-google": {
+    "facts": [
+      [
+        "Stars",
+        "19"
+      ],
+      [
+        "Stack",
+        "JavaScript &middot; GPL-2.0"
+      ],
+      [
+        "Latest",
+        "v0.1.0"
+      ],
+      [
+        "Demo",
+        "<a href=\"https://raruto.github.io/leaflet-google\">raruto.github.io/leaflet-google</a>"
+      ],
+      [
+        "Repo",
+        "<a href=\"https://github.com/Raruto/leaflet-google\">Raruto/leaflet-google</a>"
+      ]
+    ]
+  },
+  "https://raruto.github.io/leaflet-kmz": {
+    "facts": [
+      [
+        "Stars",
+        "54"
+      ],
+      [
+        "Stack",
+        "JavaScript &middot; GPL-3.0"
+      ],
+      [
+        "Latest",
+        "v1.1.2"
+      ],
+      [
+        "Install",
+        "<a href=\"https://www.npmjs.com/package/leaflet-kmz\">npm i leaflet-kmz</a>"
+      ],
+      [
+        "Demo",
+        "<a href=\"https://raruto.github.io/leaflet-kmz\">raruto.github.io/leaflet-kmz</a>"
+      ],
+      [
+        "Repo",
+        "<a href=\"https://github.com/Raruto/leaflet-kmz\">Raruto/leaflet-kmz</a>"
+      ]
+    ]
+  },
+  "https://raruto.github.io/leaflet-npm": {
+    "facts": [
+      [
+        "Stack",
+        "GPL-3.0"
+      ],
+      [
+        "Demo",
+        "<a href=\"https://raruto.github.io/leaflet-npm\">raruto.github.io/leaflet-npm</a>"
+      ],
+      [
+        "Repo",
+        "<a href=\"https://github.com/Raruto/leaflet-npm\">Raruto/leaflet-npm</a>"
+      ]
+    ]
+  },
+  "https://raruto.github.io/leaflet-pegman": {
+    "facts": [
+      [
+        "Stars",
+        "25"
+      ],
+      [
+        "Stack",
+        "JavaScript &middot; GPL-3.0"
+      ],
+      [
+        "Latest",
+        "v0.3.4"
+      ],
+      [
+        "Install",
+        "<a href=\"https://www.npmjs.com/package/leaflet-pegman\">npm i leaflet-pegman</a>"
+      ],
+      [
+        "Demo",
+        "<a href=\"https://raruto.github.io/leaflet-pegman\">raruto.github.io/leaflet-pegman</a>"
+      ],
+      [
+        "Repo",
+        "<a href=\"https://github.com/Raruto/leaflet-pegman\">Raruto/leaflet-pegman</a>"
+      ]
+    ]
+  },
+  "https://raruto.github.io/leaflet-pointable": {
+    "facts": [
+      [
+        "Stack",
+        "JavaScript &middot; GPL-3.0"
+      ],
+      [
+        "Latest",
+        "v0.2.3"
+      ],
+      [
+        "Install",
+        "<a href=\"https://www.npmjs.com/package/leaflet-pointable\">npm i leaflet-pointable</a>"
+      ],
+      [
+        "Demo",
+        "<a href=\"https://raruto.github.io/leaflet-pointable\">raruto.github.io/leaflet-pointable</a>"
+      ],
+      [
+        "Repo",
+        "<a href=\"https://github.com/Raruto/leaflet-pointable\">Raruto/leaflet-pointable</a>"
+      ]
+    ]
+  },
+  "https://raruto.github.io/leaflet-rotate": {
+    "facts": [
+      [
+        "Stars",
+        "108"
+      ],
+      [
+        "Stack",
+        "JavaScript &middot; GPL-3.0"
+      ],
+      [
+        "Latest",
+        "v0.6.2"
+      ],
+      [
+        "Install",
+        "<a href=\"https://www.npmjs.com/package/leaflet-rotate\">npm i leaflet-rotate</a>"
+      ],
+      [
+        "Demo",
+        "<a href=\"https://raruto.github.io/leaflet-rotate\">raruto.github.io/leaflet-rotate</a>"
+      ],
+      [
+        "Repo",
+        "<a href=\"https://github.com/Raruto/leaflet-rotate\">Raruto/leaflet-rotate</a>"
+      ]
+    ]
+  },
+  "https://raruto.github.io/leaflet-trails": {
+    "facts": [
+      [
+        "Stack",
+        "JavaScript &middot; GPL-3.0"
+      ],
+      [
+        "Latest",
+        "v0.3.4"
+      ],
+      [
+        "Install",
+        "<a href=\"https://www.npmjs.com/package/leaflet-trails\">npm i leaflet-trails</a>"
+      ],
+      [
+        "Demo",
+        "<a href=\"https://raruto.github.io/leaflet-trails\">raruto.github.io/leaflet-trails</a>"
+      ],
+      [
+        "Repo",
+        "<a href=\"https://github.com/Raruto/leaflet-trails\">Raruto/leaflet-trails</a>"
+      ]
+    ]
+  },
+  "https://raruto.github.io/leaflet-transparency": {
+    "facts": [
+      [
+        "Stack",
+        "JavaScript &middot; GPL-3.0"
+      ],
+      [
+        "Latest",
+        "v0.1.1"
+      ],
+      [
+        "Install",
+        "<a href=\"https://www.npmjs.com/package/leaflet-transparency\">npm i leaflet-transparency</a>"
+      ],
+      [
+        "Demo",
+        "<a href=\"https://raruto.github.io/leaflet-transparency\">raruto.github.io/leaflet-transparency</a>"
+      ],
+      [
+        "Repo",
+        "<a href=\"https://github.com/Raruto/leaflet-transparency\">Raruto/leaflet-transparency</a>"
+      ]
+    ]
+  },
+  "https://raruto.github.io/leaflet-ui": {
+    "facts": [
+      [
+        "Stars",
+        "29"
+      ],
+      [
+        "Stack",
+        "JavaScript &middot; GPL-3.0"
+      ],
+      [
+        "Latest",
+        "v0.8.1"
+      ],
+      [
+        "Install",
+        "<a href=\"https://www.npmjs.com/package/leaflet-ui\">npm i leaflet-ui</a>"
+      ],
+      [
+        "Demo",
+        "<a href=\"https://raruto.github.io/leaflet-ui\">raruto.github.io/leaflet-ui</a>"
+      ],
+      [
+        "Repo",
+        "<a href=\"https://github.com/Raruto/leaflet-ui\">Raruto/leaflet-ui</a>"
+      ]
+    ]
+  },
+  "https://raruto.github.io/tile-proxy-php": {
+    "facts": [
+      [
+        "Stars",
+        "7"
+      ],
+      [
+        "Stack",
+        "PHP &middot; GPL-3.0"
+      ],
+      [
+        "Latest",
+        "0.0.1"
+      ],
+      [
+        "Demo",
+        "<a href=\"https://raruto.github.io/tile-proxy-php\">raruto.github.io/tile-proxy-php</a>"
+      ],
+      [
+        "Repo",
+        "<a href=\"https://github.com/Raruto/tile-proxy-php\">Raruto/tile-proxy-php</a>"
+      ]
+    ]
+  },
+  "https://raruto.github.io/wordpress-git": {
+    "facts": [
+      [
+        "Stars",
+        "8"
+      ],
+      [
+        "Stack",
+        "Shell"
+      ],
+      [
+        "Latest",
+        "1.0.0"
+      ],
+      [
+        "Demo",
+        "<a href=\"https://raruto.github.io/wordpress-git\">raruto.github.io/wordpress-git</a>"
+      ],
+      [
+        "Repo",
+        "<a href=\"https://github.com/Raruto/wordpress-git\">Raruto/wordpress-git</a>"
+      ]
+    ]
+  },
+  "https://raruto.github.io/wp-devops": {
+    "facts": [
+      [
+        "Stars",
+        "5"
+      ],
+      [
+        "Stack",
+        "PHP"
+      ],
+      [
+        "Demo",
+        "<a href=\"https://raruto.github.io/wp-devops\">raruto.github.io/wp-devops</a>"
+      ],
+      [
+        "Repo",
+        "<a href=\"https://github.com/Raruto/wp-devops\">Raruto/wp-devops</a>"
+      ]
+    ]
+  },
+  "https://github.com/Raruto": {
+    "facts": [
+      [
+        "Public repos",
+        "65"
+      ],
+      [
+        "Most starred",
+        "<a href=\"https://github.com/Raruto/leaflet-elevation\">leaflet-elevation</a>, <a href=\"https://github.com/Raruto/leaflet-rotate\">leaflet-rotate</a>"
+      ]
+    ]
+  },
+  "https://github.com/Raruto?tab=repositories": {
+    "facts": [
+      [
+        "Public repos",
+        "65"
+      ]
+    ]
+  },
+  "https://github.com/g3w-suite": {
+    "facts": [
+      [
+        "My commits",
+        "1,275"
+      ]
+    ]
+  },
+  "https://www.npmjs.com/~raruto": {
+    "facts": [
+      [
+        "Packages",
+        "12"
+      ]
+    ]
+  },
+  "https://packagist.org/packages/raruto": {
+    "facts": [
+      [
+        "Packages",
+        "5"
+      ]
+    ]
+  },
+  "https://pypi.org/user/Raruto": {
+    "facts": [
+      [
+        "Packages",
+        "11"
+      ]
+    ]
+  }
+}

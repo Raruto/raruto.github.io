@@ -152,6 +152,7 @@ function breadcrumbs(title, isArchive) {
 }
 
 // Header/footer click-to-open cards. Copy is trusted static HTML.
+const AIRFRAMES = (fs.readFileSync(path.join(ROOT, 'projects.md'), 'utf8').match(/class="airframes__tail"/g) || []).length;
 const CARDS = [
   { id: 'pilot', tag: 'Pilot ID &middot; SWE', title: 'Software Engineer @ g3w-suite',
     body: 'Over a decade fighting enterprise maps. Day job: getting QGIS projects to fly on the web.',
@@ -164,21 +165,66 @@ const CARDS = [
   { id: 'mach-3', tag: 'Stencil &middot; 02', title: 'Mach 3+ inside',
     body: 'SR-71 cruise speed. This site gets close by shipping almost nothing: plain HTML, one stylesheet, no framework.',
     facts: [['Mach 3', 'Not included.']] },
-  { id: 'leaflet', tag: 'Stencil &middot; 03', title: 'Leaflet powered',
+  { id: 'leaflet', tag: 'Stencil &middot; 03', title: 'FLOSS powered',
     body: 'Most of my open-source mileage is Leaflet plugins. Maps that rotate, draw elevation profiles, and lately go 3D.',
-    facts: [['Hangar', '<a href="/projects/">42 airframes &rarr;</a>']] },
+    facts: [['Hangar', `<a href="/projects/">${AIRFRAMES} airframes &rarr;</a>`]] },
   { id: 'hand-coded', tag: 'Stencil &middot; 04', title: 'Hand coded',
     body: 'No theme, no page builder. Markdown in, HTML out, one small Node script in between. Hand-rolled HTML, like it\'s 1999.',
     facts: [['Source', '<a href="https://github.com/Raruto/raruto.github.io">Raruto/raruto.github.io</a>']] },
   { id: 'best-viewed', tag: 'Stencil &middot; 05', title: 'Best viewed @ 85,000 ft',
     body: 'Roughly where the SR-71 cruised. Down here, any browser from this decade will do.' }
 ];
-const BADGES = [['no-step', 'No<br>step'], ['mach-3', 'Mach 3+<br>inside'], ['leaflet', 'Leaflet<br>powered'], ['hand-coded', 'Hand<br>coded'], ['best-viewed', 'Best viewed<br>@ 85,000 ft']];
-const openCard = id => `onclick="document.getElementById('${id}').showModal()"`;
+const BADGES = [['no-step', 'No<br>step'], ['mach-3', 'Mach 3+<br>inside'], ['leaflet', 'FLOSS<br>powered'], ['hand-coded', 'Hand<br>coded'], ['best-viewed', 'Best viewed<br>@ 85,000 ft']];
+const BRIEFS = require('./briefs.json');
+const HANGAR = require('./hangar.json');
+CARDS.push({ id: 'ground-crew', ...BRIEFS['https://pages.github.com'] });
+const openCard = id => `commandfor="${id}" command="show-modal"`;
+
+// Nightly live facts (build/hangar.json) win by label; build/briefs.json sets order, fallbacks and the hand-written extras.
+function briefFor(key) {
+  const auto = HANGAR[key];
+  const manual = BRIEFS[key];
+  if (!auto) return manual;
+  const live = new Map(auto.facts);
+  const manualFacts = (manual?.facts || []).map(([label, value]) => [label, live.get(label) ?? value]);
+  const labels = new Set(manualFacts.map(([label]) => label));
+  return { ...manual, facts: [...auto.facts.filter(([label]) => !labels.has(label)), ...manualFacts] };
+}
 
 function renderCard({ id, tag, title, body, facts = [] }) {
   const list = facts.length ? `<dl>${facts.map(([k, v]) => `<dt>${k}</dt><dd>${v}</dd>`).join('')}</dl>` : '';
-  return `<dialog id="${id}" class="card" aria-labelledby="${id}-title" onclick="if(event.target===this)this.close()"><form method="dialog"><button aria-label="Close card">&times; eject</button></form><p class="card__tag">${tag}</p><h2 id="${id}-title">${title}</h2><p>${body}</p>${list}</dialog>`;
+  return `<dialog id="${id}" class="card" aria-labelledby="${id}-title" closedby="any"><form method="dialog"><button aria-label="Close card">&times; eject</button></form><p class="card__tag">${tag}</p><h2 id="${id}-title">${title}</h2><p>${body}</p>${list}</dialog>`;
+}
+
+const SITE_ORIGIN = 'https://raruto.github.io';
+const briefKey = href => href.replace(/&amp;/g, '&').replace(/\/$/, '');
+
+// Site rule: external links live only inside cards. On the page, each one becomes a button opening its brief.
+function briefExternalLinks(html) {
+  const cards = new Map();
+  const open = (href, context = {}) => {
+    const key = briefKey(href);
+    const data = briefFor(key);
+    if (!data && !context.body) throw new Error(`No brief for external link ${href}: add it to build/briefs.json`);
+    const id = `${context.tag ? 'airframe' : 'brief'}-${key.replace(/^https?:\/\/(www\.)?/, '').replace(/[^a-z0-9]+/gi, '-').replace(/^-|-$/g, '').toLowerCase()}`;
+    if (!cards.has(id)) {
+      const facts = [...(data?.facts || [])];
+      if (!facts.some(([, value]) => value.includes(`href="${key}`))) facts.push(['Link', `<a href="${href}">${key.replace(/^https?:\/\/(www\.)?/, '')}</a>`]);
+      cards.set(id, renderCard({ id, tag: context.tag || data?.tag || 'Comms', title: data?.title || context.title, body: data?.body || context.body, facts }));
+    }
+    return id;
+  };
+  const isOffsite = href => {
+    const url = new URL(href.replace(/&amp;/g, '&'));
+    return !(url.origin === SITE_ORIGIN && isGeneratedPath(url.pathname));
+  };
+  const page = html.split(/(<dialog[\s\S]*?<\/dialog>|<!--[\s\S]*?-->)/).map((part, index) => index % 2 ? part : part
+    .replace(/<li><span class="airframes__tail">([\s\S]*?)<\/span><a href="(https?:[^"]+)">([\s\S]*?)<\/a><p>([\s\S]*?)<\/p><\/li>/g, (match, tail, href, name, description) =>
+      `<li><span class="airframes__tail">${tail}</span><button type="button" class="link" ${openCard(open(href, { tag: tail, title: name, body: description }))}>${name}</button><p>${description}</p></li>`)
+    .replace(/<a href="(https?:[^"]+)"[^>]*>([\s\S]*?)<\/a>/g, (match, href, label) =>
+      isOffsite(href) ? `<button type="button" class="link" ${openCard(open(href, { title: label.replace(/<[^>]+>/g, '').trim() }))}>${label}</button>` : match)
+  ).join('');
+  return page + [...cards.values()].join('\n');
 }
 
 function renderLayout(content, pageTitle, pageUrl, siteUrl, cssHash, isHome = false) {
@@ -245,7 +291,7 @@ mermaid.initialize({ startOnLoad: true, securityLevel: 'strict' });
       <footer class="inner">
         <p class="ticker"><span>&#9733; under construction since 2016 &#9733; hand-rolled HTML, like it's 1999 &#9733;</span></p>
         <p class="badges">${BADGES.map(([id, label]) => `<button type="button" aria-haspopup="dialog" ${openCard(id)}>${label}</button>`).join('')}</p>
-        <p>Mach 3 not included. Served by <a href="https://pages.github.com">GitHub Pages</a>.</p>
+        <p>Mach 3 not included. Served by <button type="button" class="link" ${openCard('ground-crew')}>GitHub Pages</button>.</p>
       </footer>
     </div>
     ${CARDS.map(renderCard).join('\n    ')}
@@ -279,7 +325,8 @@ function renderHomepage(entries, siteUrl, cssHash) {
   let content = replaceMarker(homepage, '<!-- homepage:readme-intro -->', renderMarkdown(readme.slice(0, contactsIndex)));
   content = replaceMarker(content, '<!-- homepage:latest-posts -->', `<ul class="latest-posts__list">\n  ${latest}\n</ul>`);
   content = replaceMarker(content, '<!-- homepage:readme-contacts -->', renderMarkdown(readme.slice(contactsIndex + contactsHeading.length)));
-  return renderLayout(content, TITLE, '/', siteUrl, cssHash, true);
+  content = replaceMarker(content, '<!-- hangar:count -->', String(AIRFRAMES));
+  return renderLayout(briefExternalLinks(content), TITLE, '/', siteUrl, cssHash, true);
 }
 
 function copyStaticFiles(outputDir) {
@@ -381,7 +428,7 @@ function buildSite({ outputDir = DEFAULT_OUTPUT, siteUrl = process.env.SITE_URL 
   const archiveMarker = '<!-- blog:archive -->';
   const archiveContent = replaceMarker(archiveSource.content, archiveMarker, renderArchive(entries));
   const archiveUrl = archiveSource.data.permalink || '/blog/';
-  const archive = `${breadcrumbs(archiveSource.data.title || 'Blog', true)}${renderMarkdown(archiveContent)}`;
+  const archive = briefExternalLinks(`${breadcrumbs(archiveSource.data.title || 'Blog', true)}${renderMarkdown(archiveContent)}`);
   const archiveFile = path.join(destination, 'blog', 'index.html');
   fs.mkdirSync(path.dirname(archiveFile), { recursive: true });
   fs.writeFileSync(archiveFile, renderLayout(archive, archiveSource.data.title || 'Blog', archiveUrl, siteUrl, cssHash));
@@ -403,7 +450,7 @@ function buildSite({ outputDir = DEFAULT_OUTPUT, siteUrl = process.env.SITE_URL 
     fs.copyFileSync(source, path.join(destination, rootPage));
     const page = matter(fs.readFileSync(source, 'utf8'));
     const title = page.data.title || TITLE;
-    const content = `${page.data.title ? breadcrumbs(title, true) : ''}${renderMarkdown(page.content)}`;
+    const content = briefExternalLinks(`${page.data.title ? breadcrumbs(title, true) : ''}${renderMarkdown(page.content)}`);
     fs.mkdirSync(path.dirname(path.join(destination, output)), { recursive: true });
     fs.writeFileSync(path.join(destination, output), renderLayout(content, title, `/${output.replace(/index\.html$/, '')}`, siteUrl, cssHash));
     generatedPages.push(output);
