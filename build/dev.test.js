@@ -20,9 +20,7 @@ function availablePort() {
 test('serves versioned assets and reports missing routes and unsupported methods', async () => {
   const port = await availablePort();
   const output = fs.mkdtempSync(path.join(os.tmpdir(), 'site-preview-test-'));
-  for (const directory of ['examples', 'img']) {
-    fs.cpSync(path.join(__dirname, '..', 'static', directory), path.join(output, directory), { recursive: true });
-  }
+  fs.cpSync(path.join(__dirname, '..', 'static', 'img'), path.join(output, 'img'), { recursive: true });
   const child = spawn(process.execPath, [path.join(__dirname, 'dev.js')], {
     env: { ...process.env, PORT: String(port), SITE_OUTPUT_DIR: output },
     stdio: ['ignore', 'pipe', 'pipe']
@@ -55,11 +53,14 @@ test('serves versioned assets and reports missing routes and unsupported methods
     assert.equal(image.status, 200);
     assert.match(image.headers.get('content-type'), /image\/png/);
 
-    const example = await fetch(`${base}/examples/leaflet-google/leaflet-google.html`);
-    assert.equal(example.status, 200);
-
     const missing = await fetch(`${base}/missing`);
     assert.equal(missing.status, 404);
+
+    assert.match(await (await fetch(base)).text(), /EventSource\('\/__reload'\)/);
+    const reload = new AbortController();
+    const stream = await fetch(`${base}/__reload`, { signal: reload.signal });
+    assert.match(stream.headers.get('content-type'), /text\/event-stream/);
+    reload.abort();
 
     const unsupported = await fetch(base, { method: 'POST' });
     assert.equal(unsupported.status, 405);

@@ -3,7 +3,7 @@
   "scripts": {
     "build": "node build/build.js",
     "test": "node --test",
-    "dev": "node build/dev.js",
+    "dev": "node --watch-path=build build/dev.js",
     "devlog": "node build/devlog.js"
   },
   "devDependencies": {

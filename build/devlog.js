@@ -232,8 +232,7 @@ function summarize(report, token, run = spawnSync) {
   if (!token) throw new Error('COPILOT_GITHUB_TOKEN is required to generate the summary');
   const home = fs.mkdtempSync(path.join(os.tmpdir(), 'devlog-copilot-'));
   try {
-    const guidelines = fs.readFileSync(path.join(__dirname, '..', '.github', 'instructions', 'blog.instructions.md'), 'utf8')
-      .replace(/^---\r?\n[\s\S]*?\r?\n---\r?\n/, '');
+    const guidelines = fs.readFileSync(path.join(__dirname, '..', 'AGENTS.md'), 'utf8');
     const prompt = `${guidelines}
 
 Write a short, engaging developer blog post based only on the public activity below.

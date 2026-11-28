@@ -47,7 +47,7 @@ body{font:15px/1.6 Verdana,Geneva,sans-serif;scrollbar-color:var(--red) var(--ti
 h2{margin:28px -28px 14px;padding:3px 28px;font-size:17px;letter-spacing:.12em;border:0;background:linear-gradient(90deg,#7a1712,#2a1214 60%,transparent)}
 h2::before{background:var(--white)}
 #project_tagline{margin:0;padding:0;background:none}
-#project_tagline::after{content:"█";margin-left:2px;animation:blink 1s steps(1) infinite}
+#project_tagline::after{content:"█";margin-left:2px;}
 @keyframes blink{50%{opacity:0}}
 a{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:3px}
 a:visited{color:#c89bff}
@@ -62,10 +62,9 @@ hr{height:0;border-top:1px dashed var(--seam)}
 .badges span:nth-child(4){background:#1f3a8a}
 .badges span:nth-child(5){color:#000;background:linear-gradient(#eef0f2,#8d939c)}
 .ticker{overflow:hidden;white-space:nowrap;border-block:1px dashed var(--seam);color:var(--amber);font:12px Consolas,Monaco,monospace}
-.ticker span{display:inline-block;padding-left:100%;animation:ticker 25s linear infinite}
+.ticker span{display:inline-block;}
 @keyframes ticker{to{transform:translateX(-100%)}}
 footer{text-align:center}
-@media (prefers-reduced-motion:reduce){#project_tagline::after,.ticker span{animation:none}.ticker span{padding-left:0}}
 @media screen and (max-width:480px){#main_content{padding:16px}h2{margin-inline:-16px;padding-inline:16px}}
 #header_wrap .profile-avatar{position:absolute;right:10px;bottom:-135px;z-index:5;display:block;width:150px;height:150px;border:3px outset #4a4f57;border-radius:50%;background:#050608;line-height:0}
 #header_wrap .profile-avatar img{display:block;width:100%;height:100%;max-width:none;box-sizing:border-box;object-fit:cover;border:0;border-radius:50%;padding:0;margin:0;box-shadow:none}
@@ -92,3 +91,5 @@ footer{text-align:center}
 .airframes li:focus-within{border-color:var(--amber)}
 .latest-posts__list a:hover{text-decoration:underline;background:none}
 .airframes li > a:hover{text-decoration:none;background:none}
+.pinball-btn{position:fixed;right:12px;bottom:12px;z-index:50;width:88px;height:31px;border:2px outset #666;font:bold 9px/1.1 Verdana,sans-serif;text-transform:uppercase;color:#000;background:var(--amber);box-shadow:4px 4px 0 #000;cursor:pointer}.pinball-btn:active{border-style:inset}
+#pinball{position:fixed;inset:0;width:100%;height:100%;max-width:none;max-height:none;margin:0;padding:0;border:0;overflow:hidden;background:#000}#pinball::backdrop{background:#000}#pinball iframe{width:100%;height:100%;border:0;display:block}#pinball form{position:absolute;top:8px;right:8px;margin:0;padding:0;background:none;border:0}#pinball form button{border:2px outset #666;font:bold 11px Verdana,sans-serif;text-transform:uppercase;color:#fff;background:var(--red);cursor:pointer}

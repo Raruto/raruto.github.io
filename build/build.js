@@ -145,7 +145,7 @@ function breadcrumbs(title, isArchive) {
 <nav class="breadcrumbs" aria-label="Breadcrumb">
   <ol>
     <li><a href="/">Home</a></li>
-    ${isArchive ? '' : '<li><a href="/blog/">Flight log</a></li>'}
+    ${isArchive ? '' : '<li><a href="/blog/">Blog</a></li>'}
     <li aria-current="page">${escapeHtml(title)}</li>
   </ol>
 </nav>`;
@@ -215,6 +215,11 @@ mermaid.initialize({ startOnLoad: true, securityLevel: 'strict' });
         <p>Mach 3 not included. Served by <a href="https://pages.github.com">GitHub Pages</a>.</p>
       </footer>
     </div>
+    <button hidden class="pinball-btn" type="button" onclick="var d=document.getElementById('pinball');d.querySelector('iframe').src='/assets/pinball/';d.showModal()">Insert<br>coin</button>
+    <dialog id="pinball" aria-label="3D Pinball: Space Cadet" onclose="this.querySelector('iframe').src='about:blank'">
+      <form method="dialog"><button aria-label="Close pinball">&times; eject</button></form>
+      <iframe title="3D Pinball: Space Cadet" src="about:blank" onload="this.focus()"></iframe>
+    </dialog>
     ${mermaidScript}
   </body>
 </html>
@@ -251,14 +256,15 @@ function copyStaticFiles(outputDir) {
     fs.cpSync(assets, destinationAssets, { recursive: true });
   }
   const cdn = path.join(ROOT, 'cdn');
-  if (fs.existsSync(cdn)) fs.cpSync(cdn, path.join(outputDir, 'cdn'), { recursive: true });
+  // ponytail: cdn/ is append-only, so copy only new files (Windows rm/unlink of locked files breaks rebuilds); edits or deletions in cdn/ need a clean static/cdn.
+  if (fs.existsSync(cdn)) fs.cpSync(cdn, path.join(outputDir, 'cdn'), { recursive: true, force: false });
   fs.copyFileSync(path.join(ROOT, 'README.md'), path.join(outputDir, 'README.md'));
 }
 
 function clearGeneratedFiles(outputDir) {
   fs.mkdirSync(outputDir, { recursive: true });
   for (const entry of fs.readdirSync(outputDir, { withFileTypes: true })) {
-    if (entry.isDirectory() && ['assets', 'examples', 'img'].includes(entry.name)) continue;
+    if (entry.isDirectory() && ['assets', 'cdn', 'examples', 'img'].includes(entry.name)) continue;
     fs.rmSync(path.join(outputDir, entry.name), { recursive: true, force: true });
   }
 }

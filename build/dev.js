@@ -24,6 +24,10 @@ const MIME_TYPES = {
   '.xml': 'application/xml; charset=utf-8'
 };
 
+// Reload on rebuild; after a `node --watch` restart, reload once the stream reconnects.
+const RELOAD_SCRIPT = "<script>var s=new EventSource('/__reload');s.onmessage=function(){location.reload()};s.onerror=function(){s.onopen=function(){location.reload()}}</script>";
+const reloadClients = new Set();
+
 buildSite({ outputDir: OUTPUT, siteUrl: SITE_URL });
 
 const server = http.createServer((request, response) => {
@@ -36,6 +40,13 @@ const server = http.createServer((request, response) => {
     pathname = decodeURIComponent(new URL(request.url, SITE_URL).pathname).replace(/^[/\\]+/, '');
   } catch {
     response.writeHead(400).end('Bad request');
+    return;
+  }
+  if (pathname === '__reload') {
+    response.writeHead(200, { 'Cache-Control': 'no-cache', 'Content-Type': 'text/event-stream' });
+    response.write(':\n\n');
+    reloadClients.add(response);
+    request.on('close', () => reloadClients.delete(response));
     return;
   }
   let file = path.resolve(OUTPUT, pathname);
@@ -54,10 +65,14 @@ const server = http.createServer((request, response) => {
         response.writeHead(404).end('Not found');
         return;
       }
-      response.writeHead(200, {
-        'Content-Length': indexStats.size,
-        'Content-Type': MIME_TYPES[path.extname(file).toLowerCase()] || 'application/octet-stream'
-      });
+      const type = MIME_TYPES[path.extname(file).toLowerCase()] || 'application/octet-stream';
+      if (type.startsWith('text/html')) {
+        const html = Buffer.from(fs.readFileSync(file, 'utf8').replace(/(<\/body>|$)/i, `${RELOAD_SCRIPT}$1`));
+        response.writeHead(200, { 'Content-Length': html.length, 'Content-Type': type });
+        response.end(request.method === 'HEAD' ? undefined : html);
+        return;
+      }
+      response.writeHead(200, { 'Content-Length': indexStats.size, 'Content-Type': type });
       if (request.method === 'HEAD') response.end();
       else fs.createReadStream(file).pipe(response);
     });
@@ -73,6 +88,7 @@ function rebuild() {
     try {
       buildSite({ outputDir: OUTPUT, siteUrl: SITE_URL });
       console.log('Rebuilt site');
+      for (const client of reloadClients) client.write('data: reload\n\n');
     } catch (error) {
       console.error('Site rebuild failed:', error);
     }
@@ -89,6 +105,7 @@ for (const watcher of watchers) {
     console.error('File watcher failed:', error);
     process.exitCode = 1;
     server.close();
+    server.closeAllConnections();
     for (const activeWatcher of watchers) activeWatcher.close();
   });
 }
