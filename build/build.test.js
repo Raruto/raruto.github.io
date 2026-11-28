@@ -30,7 +30,12 @@ test('builds the Slate site with working homepage, archive, and extensionless ar
     }
     assert.ok(result.articles > 100);
     assert.match(home, /href="https:\/\/example\.test\/"/);
-    assert.match(home, /<h1 id="project_title"><a href="\/" aria-label="Matteo Tosi home">Matteo Tosi<\/a><\/h1>/);
+    assert.match(home, /<h1 id="project_title"><a href="\/" aria-label="Matteo Tosi home">Matteo Tosi<\/a><button class="swe"[^>]*onclick="document\.getElementById\('pilot'\)\.showModal\(\)">SWE<\/button><\/h1>/);
+    assert.match(home, /<dialog id="pilot" class="card"[\s\S]*Software Engineer @ g3w-suite[\s\S]*<\/dialog>/);
+    for (const id of ['callsign', 'no-step', 'mach-3', 'leaflet', 'hand-coded', 'best-viewed']) {
+      assert.match(home, new RegExp(`onclick="document\\.getElementById\\('${id}'\\)\\.showModal\\(\\)"`));
+      assert.match(home, new RegExp(`<dialog id="${id}" class="card"`));
+    }
     assert.match(home, /id="header_wrap"/);
     assert.match(home, /leaflet-city-mapper/);
     assert.equal((home.match(/class="latest-posts__list"/g) || []).length, 1);

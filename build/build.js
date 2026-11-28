@@ -151,6 +151,36 @@ function breadcrumbs(title, isArchive) {
 </nav>`;
 }
 
+// Header/footer click-to-open cards. Copy is trusted static HTML.
+const CARDS = [
+  { id: 'pilot', tag: 'Pilot ID &middot; SWE', title: 'Software Engineer @ g3w-suite',
+    body: 'Over a decade fighting enterprise maps. Day job: getting QGIS projects to fly on the web.',
+    facts: [['Station', '<a href="https://github.com/g3w-suite">g3w-suite</a> &middot; client, server, Docker, plugins'], ['On board since', '2012'], ['Side missions', 'Leaflet plugins, brownfield code'], ['Motto', 'Peace, love, and lean code.']] },
+  { id: 'callsign', tag: 'Callsign &middot; Raruto', title: 'This is Raruto.',
+    body: 'Just another human who happens to code. The helmet does most of the work.',
+    facts: [['Callsign', 'Raruto'], ['Name', 'Matteo Tosi'], ['Home base', '<a href="https://github.com/Raruto">github.com/Raruto</a>'], ['Flight log', '<a href="/blog/">Debriefs &rarr;</a>']] },
+  { id: 'no-step', tag: 'Stencil &middot; 01', title: 'No step',
+    body: 'On a real airframe it marks the panels your boot would punch through. Here it marks the parts held together with duct tape. Tread lightly.' },
+  { id: 'mach-3', tag: 'Stencil &middot; 02', title: 'Mach 3+ inside',
+    body: 'SR-71 cruise speed. This site gets close by shipping almost nothing: plain HTML, one stylesheet, no framework.',
+    facts: [['Mach 3', 'Not included.']] },
+  { id: 'leaflet', tag: 'Stencil &middot; 03', title: 'Leaflet powered',
+    body: 'Most of my open-source mileage is Leaflet plugins. Maps that rotate, draw elevation profiles, and lately go 3D.',
+    facts: [['Hangar', '<a href="/projects/">42 airframes &rarr;</a>']] },
+  { id: 'hand-coded', tag: 'Stencil &middot; 04', title: 'Hand coded',
+    body: 'No theme, no page builder. Markdown in, HTML out, one small Node script in between. Hand-rolled HTML, like it\'s 1999.',
+    facts: [['Source', '<a href="https://github.com/Raruto/raruto.github.io">Raruto/raruto.github.io</a>']] },
+  { id: 'best-viewed', tag: 'Stencil &middot; 05', title: 'Best viewed @ 85,000 ft',
+    body: 'Roughly where the SR-71 cruised. Down here, any browser from this decade will do.' }
+];
+const BADGES = [['no-step', 'No<br>step'], ['mach-3', 'Mach 3+<br>inside'], ['leaflet', 'Leaflet<br>powered'], ['hand-coded', 'Hand<br>coded'], ['best-viewed', 'Best viewed<br>@ 85,000 ft']];
+const openCard = id => `onclick="document.getElementById('${id}').showModal()"`;
+
+function renderCard({ id, tag, title, body, facts = [] }) {
+  const list = facts.length ? `<dl>${facts.map(([k, v]) => `<dt>${k}</dt><dd>${v}</dd>`).join('')}</dl>` : '';
+  return `<dialog id="${id}" class="card" aria-labelledby="${id}-title" onclick="if(event.target===this)this.close()"><form method="dialog"><button aria-label="Close card">&times; eject</button></form><p class="card__tag">${tag}</p><h2 id="${id}-title">${title}</h2><p>${body}</p>${list}</dialog>`;
+}
+
 function renderLayout(content, pageTitle, pageUrl, siteUrl, cssHash, isHome = false) {
   const canonical = new URL(pageUrl, `${siteUrl.replace(/\/+$/, '')}/`).href;
   const fullTitle = isHome ? `${TITLE} | ${TAGLINE}` : `${pageTitle} | ${TITLE}`;
@@ -196,11 +226,11 @@ mermaid.initialize({ startOnLoad: true, securityLevel: 'strict' });
   <body>
     <div id="header_wrap" class="outer">
       <header class="inner">
-        <h1 id="project_title"><a href="/" aria-label="${escapeHtml(TITLE)} home">${escapeHtml(TITLE)}</a></h1>
+        <h1 id="project_title"><a href="/" aria-label="${escapeHtml(TITLE)} home">${escapeHtml(TITLE)}</a><button class="swe" type="button" aria-haspopup="dialog" aria-label="SWE: open pilot card" ${openCard('pilot')}>SWE</button></h1>
         <h2 id="project_tagline">${escapeHtml(TAGLINE)}</h2>
-        <a class="profile-avatar" href="https://github.com/Raruto" aria-label="Matteo Tosi on GitHub">
+        <button class="profile-avatar" type="button" aria-haspopup="dialog" aria-label="Matteo Tosi: open callsign card" ${openCard('callsign')}>
           <img src="https://avatars.githubusercontent.com/u/9614886?s=400" alt="Matteo Tosi" width="150" height="150">
-        </a>
+        </button>
       </header>
     </div>
     <div id="main_content_wrap" class="outer">
@@ -214,10 +244,11 @@ mermaid.initialize({ startOnLoad: true, securityLevel: 'strict' });
       </div>
       <footer class="inner">
         <p class="ticker"><span>&#9733; under construction since 2016 &#9733; hand-rolled HTML, like it's 1999 &#9733;</span></p>
-        <p class="badges" aria-hidden="true"><span>No<br>step</span><span>Mach 3+<br>inside</span><span>Leaflet<br>powered</span><span>Hand<br>coded</span><span>Best viewed<br>@ 85,000 ft</span></p>
+        <p class="badges">${BADGES.map(([id, label]) => `<button type="button" aria-haspopup="dialog" ${openCard(id)}>${label}</button>`).join('')}</p>
         <p>Mach 3 not included. Served by <a href="https://pages.github.com">GitHub Pages</a>.</p>
       </footer>
     </div>
+    ${CARDS.map(renderCard).join('\n    ')}
     <dialog id="pinball" aria-label="3D Pinball: Space Cadet" onclose="this.querySelector('iframe').src='about:blank'">
       <form method="dialog"><button aria-label="Close pinball">&times; eject</button></form>
       <iframe title="3D Pinball: Space Cadet" src="about:blank" onload="this.focus()"></iframe>
