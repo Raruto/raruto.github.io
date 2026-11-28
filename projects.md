@@ -26,7 +26,7 @@ Everything I shipped and didn't delete. Grouped by family, newest first. Some st
 </ul>
 
 <h2 id="g3w-plugins">G3W plugins</h2>
-<p>Bolt-on modules for G3W-ADMIN. Each one exists because a customer asked "can it also&hellip;".</p>
+<p>Bolt-on modules for G3W-SUITE. Each one exists because a customer asked "can it also&hellip;".</p>
 <ul class="airframes airframes--compact">
   <li><span class="airframes__tail">2026</span><a href="https://github.com/g3w-suite/g3w-admin-qtimeseries/">g3w-admin-qtimeseries</a><p>Layers that move through time.</p></li>
   <li><span class="airframes__tail">2026</span><a href="https://github.com/g3w-suite/g3w-admin-qplotly/">g3w-admin-qplotly</a><p>DataPlotly charts, wired into G3W.</p></li>
