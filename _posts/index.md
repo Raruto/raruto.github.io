@@ -16,7 +16,7 @@ Notes from the workbench: devlogs, experiments, and the occasional playground.
   .blog-archive__list { list-style: none; margin: 0; padding: 0; border-top: 1px solid #d5d5d5; }
   .blog-archive__list li { padding: .8rem 0; border-bottom: 1px solid #d5d5d5; }
   .blog-archive__list a { font-weight: bold; }
-  .blog-archive__meta { display: flex; flex-wrap: wrap; gap: .5rem; margin-top: .2rem; color: #555; font-size: .85em; }
+  .blog-archive__meta { display: flex; flex-wrap: wrap; gap: .5rem; margin-top: .2rem; color: #8d939c; font-size: .85em; }
 </style>
 
 <div class="blog-archive">

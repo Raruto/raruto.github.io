@@ -144,8 +144,8 @@ function breadcrumbs(title, isArchive) {
   .breadcrumbs { margin-bottom: 1.5rem; font-size: .9em; }
   .breadcrumbs ol { display: flex; flex-wrap: wrap; gap: .25rem .5rem; list-style: none; margin: 0; padding: 0; }
   .breadcrumbs li { overflow-wrap: anywhere; }
-  .breadcrumbs li + li::before { content: "/"; margin-right: .5rem; color: #666; }
-  .breadcrumbs [aria-current] { color: #555; }
+  .breadcrumbs li + li::before { content: "/"; margin-right: .5rem; color: #8d939c; }
+  .breadcrumbs [aria-current] { color: #8d939c; }
 </style>
 <nav class="breadcrumbs" aria-label="Breadcrumb">
   <ol>
@@ -203,6 +203,9 @@ mermaid.initialize({ startOnLoad: true, securityLevel: 'strict' });
       <header class="inner">
         <h1 id="project_title">${escapeHtml(TITLE)}</h1>
         <h2 id="project_tagline">${escapeHtml(TAGLINE)}</h2>
+        <a class="profile-avatar" href="https://github.com/Raruto" aria-label="Matteo Tosi on GitHub">
+          <img src="https://avatars.githubusercontent.com/u/9614886?s=400" alt="Matteo Tosi" width="150" height="150">
+        </a>
       </header>
     </div>
     <div id="main_content_wrap" class="outer">
@@ -212,7 +215,9 @@ mermaid.initialize({ startOnLoad: true, securityLevel: 'strict' });
     </div>
     <div id="footer_wrap" class="outer">
       <footer class="inner">
-        <p>Published with <a href="https://pages.github.com">GitHub Pages</a></p>
+        <p class="ticker"><span>&#9733; under construction since 2016 &#9733; hand-rolled HTML, like it's 1999 &#9733;</span></p>
+        <p class="badges" aria-hidden="true"><span>No<br>step</span><span>Mach 3+<br>inside</span><span>Leaflet<br>powered</span><span>Hand<br>coded</span><span>Best viewed<br>@ 85,000 ft</span></p>
+        <p>Mach 3 not included. Served by <a href="https://pages.github.com">GitHub Pages</a>.</p>
       </footer>
     </div>
     ${mermaidScript}
