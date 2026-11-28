@@ -70,3 +70,15 @@ footer{text-align:center}
 #main_content{padding-top:160px}
 #main_content > p[align="right"][style*="margin-top: -70px"]{display:none}
 @media screen and (max-width:480px){#header_wrap .profile-avatar{right:14px;bottom:-100px;width:112px;height:112px}#main_content{padding-top:126px}}
+.airframes{list-style:none;display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:12px;margin:16px 0;padding:0}
+.airframes li{display:flex;flex-direction:column;padding:12px 14px;background:#0f1012;border:2px outset #3a3f46}
+.airframes li:hover{border-color:var(--amber)}
+.airframes__tail{color:var(--red);font:bold 11px Consolas,Monaco,monospace;letter-spacing:.12em;text-transform:uppercase}
+.airframes li > a{margin:2px 0 4px;font:bold 15px Consolas,Monaco,monospace;overflow-wrap:anywhere}
+.airframes li p{margin:0;color:var(--muted);font-size:.9em}
+.airframes--compact{grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:8px}
+.airframes--compact li{padding:8px 10px}
+.airframes--compact li > a{font-size:13px}
+.airframes--compact li p{font-size:.82em}
+.hangar__bays{display:flex;flex-wrap:wrap;gap:6px;margin:16px 0 8px}
+.hangar__bays a{padding:2px 8px;border:2px outset #3a3f46;background:#0f1012;font:12px Consolas,Monaco,monospace;text-decoration:none;text-transform:uppercase}

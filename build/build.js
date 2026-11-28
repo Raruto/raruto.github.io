@@ -362,17 +362,21 @@ function buildSite({ outputDir = DEFAULT_OUTPUT, siteUrl = process.env.SITE_URL 
     generatedPages.push(`blog/${entry.name}/index.html`);
   }
 
-  const rootPage = 'thank-you.md';
-  const source = path.join(ROOT, rootPage);
-  fs.copyFileSync(source, path.join(destination, rootPage));
-  const page = matter(fs.readFileSync(source, 'utf8'));
-  const title = page.data.title || TITLE;
-  const url = `/${rootPage.replace(/\.md$/, '.html')}`;
-  fs.writeFileSync(path.join(destination, rootPage.replace(/\.md$/, '.html')), renderLayout(renderMarkdown(page.content), title, url, siteUrl, cssHash));
-  generatedPages.push(rootPage.replace(/\.md$/, '.html'));
+  // thank-you.html keeps its extension: external form redirects point to it.
+  const rootPages = { 'thank-you.md': 'thank-you.html', 'hangar.md': 'hangar/index.html' };
+  for (const [rootPage, output] of Object.entries(rootPages)) {
+    const source = path.join(ROOT, rootPage);
+    fs.copyFileSync(source, path.join(destination, rootPage));
+    const page = matter(fs.readFileSync(source, 'utf8'));
+    const title = page.data.title || TITLE;
+    const content = `${page.data.title ? breadcrumbs(title, true) : ''}${renderMarkdown(page.content)}`;
+    fs.mkdirSync(path.dirname(path.join(destination, output)), { recursive: true });
+    fs.writeFileSync(path.join(destination, output), renderLayout(content, title, `/${output.replace(/index\.html$/, '')}`, siteUrl, cssHash));
+    generatedPages.push(output);
+  }
   validateLocalLinks(destination, generatedPages, siteUrl);
 
-  return { articles: entries.length, rootPages: 1, outputDir: destination };
+  return { articles: entries.length, rootPages: Object.keys(rootPages).length, outputDir: destination };
 }
 
 if (require.main === module) {

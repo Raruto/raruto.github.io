@@ -5,13 +5,6 @@
   .latest-posts__list li { border-bottom: 1px solid #272b31; }
   .latest-posts__list a { display: flex; justify-content: space-between; gap: 1rem; padding: .8rem 0; font-weight: bold; }
   .latest-posts__list a span { color: #8d939c; font-weight: normal; }
-  .payloads { margin-top: 1.25rem; border-top: 1px solid #272b31; }
-  .payloads details { border-bottom: 1px solid #272b31; }
-  .payloads summary { cursor: pointer; padding: .8rem 0; font-weight: bold; }
-  .payloads details > :not(summary) { margin: 0 0 1rem 1.25rem; }
-  .space-trails h3 { margin-top: 1.5rem; }
-  .space-trails li { margin-bottom: .75rem; }
-  .space-trails code { white-space: nowrap; }
 </style>
 <h2>Flight log</h2>
 <p>Debriefs from the workbench: what flew, what stalled, what got scrapped mid-air.</p>
@@ -19,84 +12,12 @@
 <p><a href="/blog/">Full mission archive &rarr;</a></p>
 <h2>Hangar</h2>
 <p>Airframes I built because the stock ones kept breaking. Some still fly. Some are museum pieces.</p>
-<div class="payloads">
-  <details open>
-    <summary>Geo bits</summary>
-    <ul>
-      <li>2026 | <a href="https://github.com/g3w-suite/g3w-admin-qtimeseries/">g3w-admin-qtimeseries</a>: temporal layers for G3W-SUITE</li>
-      <li>2026 | <a href="https://github.com/g3w-suite/g3w-admin-qplotly/">g3w-admin-qplotly</a>: DataPlotly integration for G3W-ADMIN</li>
-      <li>2026 | <a href="https://github.com/g3w-suite/g3w-admin-filemanager/">g3w-admin-filemanager</a>: file management for G3W-SUITE</li>
-      <li>2026 | <a href="https://github.com/g3w-suite/g3w-admin-plugins/">g3w-admin-plugins</a>: discover, install, and configure G3W-SUITE plugins</li>
-      <li>2026 | <a href="https://raruto.github.io/leaflet-city-mapper">leaflet-city-mapper</a>: a small 3D rendering engine for leaflet</li>
-      <li>2026 | <a href="https://github.com/g3w-suite/g3w-suite.github.io">g3w-suite.github.io</a>: g3w-suite website</li>
-      <li>2026 | <a href="https://github.com/g3w-suite/g3w-admin-panoramax">g3w-admin-panoramax</a>: Panoramax map control</li>
-      <li>2025 | <a href="https://github.com/g3w-suite/g3w-admin-cdu">g3w-admin-cdu</a>: urban-planning certificate generation</li>
-      <li>2024 | <a href="https://github.com/g3w-suite/g3w-admin-pdnd">g3w-admin-pdnd</a>: Italy PDND integration</li>
-      <li>2024 | <a href="https://github.com/g3w-suite/g3w-admin-portal">g3w-admin-portal</a>: next-generation frontend portal</li>
-      <li>2023 | <a href="https://github.com/g3w-suite/g3w-admin-ps-timeseries">g3w-admin-ps-timeseries</a></li>
-      <li>2023 | <a href="https://github.com/g3w-suite/g3w-admin-processing">g3w-admin-processing</a>: QGIS processing features</li>
-      <li>2023 | <a href="https://github.com/g3w-suite/g3w-suite-demo-projects">g3w-suite-demo-projects</a>: sample projects and data for testing</li>
-      <li>2023 | <a href="https://github.com/g3w-suite/g3w-admin-sentry-monitor">g3w-admin-sentry-monitor</a>: Sentry performance monitoring and error tracking</li>
-      <li>2022 | <a href="https://github.com/g3w-suite/g3w-admin-authjwt">g3w-admin-authjwt</a>: JWT authentication module</li>
-      <li>2012 | <a href="https://github.com/g3w-suite/g3w-admin">g3w-admin</a>: server module</li>
-      <li>2022 | <a href="https://github.com/g3w-suite/g3w-suite-docker">g3w-suite-docker</a>: Docker Compose deployment</li>
-      <li>2012 | <a href="https://github.com/g3w-suite/g3w-client">g3w-client</a>: map viewer</li>
-      <li>2021 | <a href="https://raruto.github.io/leaflet-rotate">leaflet-rotate</a>: add rotation functionality to map tiles</li>
-      <li>2019 | <a href="https://raruto.github.io/leaflet-edit-osm">leaflet-edit-osm</a>: unobtrusive edit in osm control</li>
-      <li>2019 | <a href="https://raruto.github.io/leaflet-ui">leaflet-ui</a>: presets for common user interface customizations</li>
-      <li>2019 | <a href="https://raruto.github.io/leaflet-control-layers-inline">leaflet-control-layers-inline</a>: inline layers control</li>
-      <li>2019 | <a href="https://raruto.github.io/leaflet-gesture-handling">leaflet-gesture-handling</a>: prevent default map scroll/touch behaviours</li>
-      <li>2019 | <a href="https://raruto.github.io/leaflet-npm">leaflet-npm</a>: skeleton repo to start bundling Leaflet Maps</li>
-      <li>2019 | <a href="https://raruto.github.io/leaflet-trails">leaflet-trails</a>: easy integration with Lonvia's Waymarked Trails Site</li>
-      <li>2019 | <a href="https://raruto.github.io/leaflet-pointable">leaflet-pointable</a>: interact with semi-transparent tiled overlays</li>
-      <li>2019 | <a href="https://raruto.github.io/leaflet-transparency">leaflet-transparency</a>: opacity slider control</li>
-      <li>2019 | <a href="https://raruto.github.io/leaflet-kmz">leaflet-kmz</a>: KML/KMZ file loader</li>
-      <li>2018 | <a href="https://raruto.github.io/tile-proxy-php">tile-proxy-php</a>: caching-Proxy for WMTS Servers</li>
-      <li>2018 | <a href="https://raruto.github.io/google-transparency">google-transparency</a>: opacity slider control</li>
-      <li>2018 | <a href="https://raruto.github.io/leaflet-pegman">leaflet-pegman</a>: easy integration with the Google StreetView Service API</li>
-      <li>2018 | <a href="https://raruto.github.io/google-geolocate">google-geolocate</a>: geolocation control</li>
-      <li>2018 | <a href="https://raruto.github.io/leaflet-elevation">leaflet-elevation</a>: display elevation profiles using d3js</li>
-      <li>2018 | <a href="https://raruto.github.io/leaflet-google">leaflet-google</a>: easy integration with the Google Maps API</li>
-    </ul>
-  </details>
-  <details open>
-    <summary>Web bits</summary>
-    <ul>
-      <li>2021 | <a href="https://github.com/Raruto/cockpit-honeypot">cockpit-honeypot</a>: honeypot addon for Cockpit CMS</li>
-      <li>2021 | <a href="https://github.com/Raruto/cockpit-extended-forms">cockpit-extended-forms</a>: improved core Forms module for Cockpit CMS</li>
-      <li>2021 | <a href="https://github.com/Raruto/cockpit-native-lazy-loading">cockpit-native-lazy-loading</a>: native lazy loading addon for Cockpit CMS</li>
-      <li>2021 | <a href="https://github.com/Raruto/cockpit-blog">cockpit-blog</a>: skeleton repo to start building Cockpit Sites</li>
-      <li>2020 | <a href="https://github.com/Raruto/iubenda-for-wp">iubenda-for-wp</a>: WordPress plugin to allow non-JavaScript use of Iubenda's policy API</li>
-      <li>2018 | <a href="https://raruto.github.io/wp-devops">wp-devops</a>: helper plugin for every WP Developer</li>
-      <li>2018 | <a href="https://raruto.github.io/wordpress-git">wordpress-git</a>: skeleton repo to start building WordPress Sites</li>
-    </ul>
-  </details>
-  <details open>
-    <summary>Old bits</summary>
-    <p>2017 | <a href="https://raruto.github.io/IlMagnifico">IlMagnifico</a>: Porting Java of the board game "Lorenzo il Magnifico" (developed during the "Software Engineering" course held at the Politecnico di Milano - a.a. 2016-2017)</p>
-  </details>
-</div>
-<!-- <h2>Hangar</h2>
-<p><em>Things I launched into the void. Some are still orbiting, others are happy space junk.</em></p>
-<div class="space-trails">
-  <h3>🛸 Active Orbits (Main Missions)</h3>
-  <ul>
-    <li><strong><a href="https://github.com/g3w-suite">g3w-suite</a></strong> <code>(2012–now)</code> — Enterprise WebGIS ecosystem: client, server, Docker, and plugins to bring QGIS to the web. <a href="https://github.com/g3w-suite/g3w-suite.github.io">Website</a>.</li>
-    <li><strong><a href="https://raruto.github.io/leaflet-city-mapper">leaflet-city-mapper</a></strong> <code>(2026)</code> — Giving Leaflet a 3D dimension without the bloat.</li>
-    <li><strong><a href="https://raruto.github.io/leaflet-elevation">leaflet-elevation</a></strong> &amp; <strong><a href="https://raruto.github.io/leaflet-rotate">leaflet-rotate</a></strong> — Making flat maps climb mountains and spin around.</li>
-  </ul>
-  <h3>🛰️ Satellites &amp; Toolkits</h3>
-  <ul>
-    <li><strong>The <a href="https://github.com/Raruto?tab=repositories">Leaflet Swarm</a> <code>(15+ plugins)</code></strong> — Everything missing from core Leaflet: <a href="https://raruto.github.io/leaflet-kmz">kmz</a>, <a href="https://raruto.github.io/leaflet-pegman">pegman</a>, <a href="https://raruto.github.io/leaflet-gesture-handling">gesture-handling</a>, <a href="https://raruto.github.io/leaflet-transparency">transparency</a>, <a href="https://raruto.github.io/leaflet-ui">ui</a>, <a href="https://raruto.github.io/leaflet-edit-osm">edit-osm</a>, <a href="https://raruto.github.io/leaflet-control-layers-inline">layers-inline</a>, <a href="https://raruto.github.io/leaflet-trails">trails</a>, <a href="https://raruto.github.io/leaflet-pointable">pointable</a>, <a href="https://raruto.github.io/leaflet-npm">npm</a>, <a href="https://raruto.github.io/leaflet-google">google</a>, and <a href="https://raruto.github.io/google-transparency">Google Maps tools</a>.</li>
-    <li><strong>CMS &amp; Web Bits <code>(2018–2021)</code></strong> — Cockpit CMS addons: <a href="https://github.com/Raruto/cockpit-honeypot">honeypot</a>, <a href="https://github.com/Raruto/cockpit-native-lazy-loading">lazy-load</a>, <a href="https://github.com/Raruto/cockpit-extended-forms">forms</a>, <a href="https://github.com/Raruto/cockpit-blog">blog</a>; WordPress tools: <a href="https://raruto.github.io/wp-devops">wp-devops</a>, <a href="https://raruto.github.io/wordpress-git">wordpress-git</a>, <a href="https://github.com/Raruto/iubenda-for-wp">iubenda-for-wp</a>.</li>
-    <li><strong>Other Geo bits</strong> — <a href="https://github.com/g3w-suite/g3w-admin-panoramax">Panoramax</a>, <a href="https://github.com/g3w-suite/g3w-admin-cdu">urban planning</a>, <a href="https://github.com/g3w-suite/g3w-admin-pdnd">PDND integration</a>, <a href="https://github.com/g3w-suite/g3w-admin-portal">frontend portal</a>, <a href="https://github.com/g3w-suite/g3w-admin-ps-timeseries">timeseries</a>, <a href="https://github.com/g3w-suite/g3w-admin-processing">processing</a>, <a href="https://github.com/g3w-suite/g3w-admin-sentry-monitor">Sentry monitoring</a>, <a href="https://github.com/g3w-suite/g3w-admin-authjwt">JWT auth</a>, <a href="https://github.com/g3w-suite/g3w-suite-demo-projects">demo projects</a>, <a href="https://github.com/g3w-suite/g3w-suite-docker">Docker</a>, <a href="https://github.com/g3w-suite/g3w-admin">server</a>, and <a href="https://github.com/g3w-suite/g3w-client">map viewer</a>.</li>
-    <li><strong>More map tools</strong> — <a href="https://raruto.github.io/google-geolocate">Google geolocate</a> and <a href="https://raruto.github.io/tile-proxy-php">tile-proxy-php</a>.</li>
-  </ul>
-  <h3>🪐 Deep Space (Archived)</h3>
-  <ul>
-    <li><strong><a href="https://raruto.github.io/IlMagnifico">IlMagnifico</a> <code>(2017)</code></strong> — Java port of the board game <em>Lorenzo il Magnifico</em> (PoliMi survival test).</li>
-  </ul>
-  <p><strong><a href="https://github.com/Raruto?tab=repositories">🔭 Scan the full radar (all 35+ repos) &rarr;</a></strong></p>
-</div> -->
+<ul class="airframes">
+  <li><span class="airframes__tail">SR-01 &middot; 2012&ndash;now</span><a href="https://github.com/g3w-suite">g3w-suite</a><p>QGIS projects, published to the web. Client, server, Docker, and a growing pile of plugins.</p></li>
+  <li><span class="airframes__tail">SR-02 &middot; 2026</span><a href="https://raruto.github.io/leaflet-city-mapper">leaflet-city-mapper</a><p>Leaflet is flat. This one isn't: a small WebGPU 3D engine packaged as a plain <code>L.Layer</code>.</p></li>
+  <li><span class="airframes__tail">SR-03 &middot; 2018</span><a href="https://raruto.github.io/leaflet-elevation">leaflet-elevation</a><p>Throw a track at the map, get the elevation profile back. Drawn with d3.</p></li>
+  <li><span class="airframes__tail">SR-04 &middot; 2021</span><a href="https://raruto.github.io/leaflet-rotate">leaflet-rotate</a><p>Leaflet maps don't rotate. These ones do.</p></li>
+</ul>
+<p><a href="/hangar/">Full hangar: 42 airframes, sorted by family &rarr;</a></p>
 <h2>Comms</h2>
 <!-- homepage:readme-contacts -->
