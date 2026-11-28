@@ -39,7 +39,7 @@ Everything I shipped and didn't delete. Grouped by family, newest first. Some st
   <li><span class="airframes__tail">2023</span><a href="https://github.com/g3w-suite/g3w-admin-processing">g3w-admin-processing</a><p>QGIS Processing, from the browser.</p></li>
   <li><span class="airframes__tail">2023</span><a href="https://github.com/g3w-suite/g3w-admin-sentry-monitor">g3w-admin-sentry-monitor</a><p>Sentry wired in. Errors find me before customers do.</p></li>
   <li><span class="airframes__tail">2023</span><a href="https://github.com/g3w-suite/g3w-admin-ps-timeseries">g3w-admin-ps-timeseries</a><p>PS time series. Niche, and proud of it.</p></li>
-  <li><span class="airframes__tail">2022</span><a href="https://github.com/g3w-suite/g3w-admin-authjwt">g3w-admin-authjwt</a><p>JWT auth. Tokens instead of sessions.</p></li>
+  <li><span class="airframes__tail">2022</span><a href="https://github.com/g3w-suite/g3w-admin-authjwt">g3w-admin-authjwt</a><p>JWT auth. Stateless, as advertised.</p></li>
 </ul>
 
 <h2 id="leaflet">Leaflet</h2>
@@ -50,9 +50,9 @@ Everything I shipped and didn't delete. Grouped by family, newest first. Some st
   <li><span class="airframes__tail">2019</span><a href="https://raruto.github.io/leaflet-ui">leaflet-ui</a><p>Same UI tweaks on every map. Now they're presets.</p></li>
   <li><span class="airframes__tail">2019</span><a href="https://raruto.github.io/leaflet-gesture-handling">leaflet-gesture-handling</a><p>Stops the map from hijacking page scroll.</p></li>
   <li><span class="airframes__tail">2019</span><a href="https://raruto.github.io/leaflet-kmz">leaflet-kmz</a><p>KML/KMZ in, Leaflet layers out.</p></li>
-  <li><span class="airframes__tail">2019</span><a href="https://raruto.github.io/leaflet-edit-osm">leaflet-edit-osm</a><p>Spotted a bug in the map? "Edit in OSM", out of the way.</p></li>
+  <li><span class="airframes__tail">2019</span><a href="https://raruto.github.io/leaflet-edit-osm">leaflet-edit-osm</a><p>Wrong map data? An "edit in OSM" link that stays out of the way.</p></li>
   <li><span class="airframes__tail">2019</span><a href="https://raruto.github.io/leaflet-control-layers-inline">leaflet-control-layers-inline</a><p>The layers control, unfolded inline.</p></li>
-  <li><span class="airframes__tail">2019</span><a href="https://raruto.github.io/leaflet-trails">leaflet-trails</a><p>Waymarked Trails, as overlays.</p></li>
+  <li><span class="airframes__tail">2019</span><a href="https://raruto.github.io/leaflet-trails">leaflet-trails</a><p>Waymarked Trails routes, overlaid on any map.</p></li>
   <li><span class="airframes__tail">2019</span><a href="https://raruto.github.io/leaflet-pointable">leaflet-pointable</a><p>Semi-transparent tile overlays that still answer clicks.</p></li>
   <li><span class="airframes__tail">2019</span><a href="https://raruto.github.io/leaflet-transparency">leaflet-transparency</a><p>An opacity slider. That's it.</p></li>
   <li><span class="airframes__tail">2019</span><a href="https://raruto.github.io/leaflet-npm">leaflet-npm</a><p>Leaflet + npm skeleton. Clone, bundle, ship.</p></li>
@@ -72,19 +72,19 @@ Everything I shipped and didn't delete. Grouped by family, newest first. Some st
 <h2 id="cms">CMS &amp; WordPress</h2>
 <p>From the years when "website" meant a CMS and a deadline.</p>
 <ul class="airframes airframes--compact">
-  <li><span class="airframes__tail">2021</span><a href="https://github.com/Raruto/cockpit-honeypot">cockpit-honeypot</a><p>Bots fill hidden fields. Cockpit now notices.</p></li>
-  <li><span class="airframes__tail">2021</span><a href="https://github.com/Raruto/cockpit-extended-forms">cockpit-extended-forms</a><p>Cockpit's core Forms module, done better.</p></li>
-  <li><span class="airframes__tail">2021</span><a href="https://github.com/Raruto/cockpit-native-lazy-loading">cockpit-native-lazy-loading</a><p>Native lazy loading for Cockpit. No JS library.</p></li>
-  <li><span class="airframes__tail">2021</span><a href="https://github.com/Raruto/cockpit-blog">cockpit-blog</a><p>Cockpit site skeleton. Clone, rename, ship.</p></li>
+  <li><span class="airframes__tail">2021</span><a href="https://github.com/Raruto/cockpit-honeypot">cockpit-honeypot</a><p>Bots fill hidden fields. Cockpit catches them.</p></li>
+  <li><span class="airframes__tail">2021</span><a href="https://github.com/Raruto/cockpit-extended-forms">cockpit-extended-forms</a><p>Cockpit Forms, the way core should have shipped them.</p></li>
+  <li><span class="airframes__tail">2021</span><a href="https://github.com/Raruto/cockpit-native-lazy-loading">cockpit-native-lazy-loading</a><p>Lazy loading for Cockpit. The browser does the work.</p></li>
+  <li><span class="airframes__tail">2021</span><a href="https://github.com/Raruto/cockpit-blog">cockpit-blog</a><p>Cockpit site skeleton. The boring part, done once.</p></li>
   <li><span class="airframes__tail">2020</span><a href="https://github.com/Raruto/iubenda-for-wp">iubenda-for-wp</a><p>Iubenda's policy API, no JavaScript required.</p></li>
-  <li><span class="airframes__tail">2018</span><a href="https://raruto.github.io/wp-devops">wp-devops</a><p>A toolbox plugin for WordPress developers.</p></li>
-  <li><span class="airframes__tail">2018</span><a href="https://raruto.github.io/wordpress-git">wordpress-git</a><p>WordPress site skeleton, kept in Git.</p></li>
+  <li><span class="airframes__tail">2018</span><a href="https://raruto.github.io/wp-devops">wp-devops</a><p>WordPress dev helpers, in one plugin.</p></li>
+  <li><span class="airframes__tail">2018</span><a href="https://raruto.github.io/wordpress-git">wordpress-git</a><p>WordPress site skeleton, versioned in Git.</p></li>
 </ul>
 
 <h2 id="museum">Museum</h2>
-<p>Do not touch. Do not run.</p>
+<p>Vintage airframes. Might still fly. No promises.</p>
 <ul class="airframes airframes--compact">
-  <li><span class="airframes__tail">2017</span><a href="https://raruto.github.io/IlMagnifico">IlMagnifico</a><p>Java port of the board game <em>Lorenzo il Magnifico</em>. Software Engineering course, Politecnico di Milano.</p></li>
+  <li><span class="airframes__tail">2017</span><a href="https://raruto.github.io/IlMagnifico">IlMagnifico</a><p>A Java board game. Built at Politecnico di Milano.</p></li>
 </ul>
 
 <p><a href="https://github.com/Raruto?tab=repositories">Full radar on GitHub &rarr;</a></p>
