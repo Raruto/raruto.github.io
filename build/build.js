@@ -8,6 +8,8 @@ const hljs = require('highlight.js');
 const ROOT = path.resolve(__dirname, '..');
 const TITLE = 'Matteo Tosi';
 const TAGLINE = '👋 hello fellow humans';
+const HOME_TITLE = `${TITLE} | Software Engineer @ G3W-SUITE`;
+const DESCRIPTION = '10+ years building 2D & 3D stuff for the web. Callsign Raruto.';
 const DEFAULT_OUTPUT = path.join(ROOT, 'static');
 
 const rougeClasses = {
@@ -229,7 +231,7 @@ function briefExternalLinks(html) {
 
 function renderLayout(content, pageTitle, pageUrl, siteUrl, cssHash, isHome = false) {
   const canonical = new URL(pageUrl, `${siteUrl.replace(/\/+$/, '')}/`).href;
-  const fullTitle = isHome ? `${TITLE} | ${TAGLINE}` : `${pageTitle} | ${TITLE}`;
+  const fullTitle = isHome ? HOME_TITLE : `${pageTitle} | ${TITLE}`;
   const seoTitle = isHome ? TITLE : pageTitle;
   const hasMermaid = content.includes('class="mermaid"');
   const hasMermaidLoader = content.includes("import mermaid from 'https://unpkg.com/mermaid@11.17.2/dist/mermaid.esm.min.mjs'")
@@ -243,7 +245,7 @@ mermaid.initialize({ startOnLoad: true, securityLevel: 'strict' });
   const schema = {
     '@context': 'https://schema.org',
     '@type': isHome ? 'WebSite' : 'WebPage',
-    description: TAGLINE,
+    description: DESCRIPTION,
     headline: seoTitle,
     ...(isHome ? { name: TITLE } : {}),
     url: canonical
@@ -259,8 +261,8 @@ mermaid.initialize({ startOnLoad: true, securityLevel: 'strict' });
     <meta name="generator" content="Node.js static build">
     <meta property="og:title" content="${escapeHtml(seoTitle)}">
     <meta property="og:locale" content="en_US">
-    <meta name="description" content="${escapeHtml(TAGLINE)}">
-    <meta property="og:description" content="${escapeHtml(TAGLINE)}">
+    <meta name="description" content="${escapeHtml(DESCRIPTION)}">
+    <meta property="og:description" content="${escapeHtml(DESCRIPTION)}">
     <link rel="canonical" href="${escapeHtml(canonical)}">
     <meta property="og:url" content="${escapeHtml(canonical)}">
     <meta property="og:site_name" content="${escapeHtml(TITLE)}">
