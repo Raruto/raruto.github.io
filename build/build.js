@@ -7,7 +7,8 @@ const hljs = require('highlight.js');
 
 const ROOT = path.resolve(__dirname, '..');
 const TITLE = 'Matteo Tosi';
-const TAGLINE = '👋 hello fellow humans';
+// const TAGLINE = '👋 hello fellow humans';
+const TAGLINE = '👋 I build stuff that doesn\'t stall.';
 const HOME_TITLE = `${TITLE} | Software Engineer @ G3W-SUITE`;
 const DESCRIPTION = 'Over a decade fighting enterprise maps. Callsign Raruto.';
 const DEFAULT_OUTPUT = path.join(ROOT, 'static');
