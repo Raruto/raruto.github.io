@@ -277,7 +277,7 @@ mermaid.initialize({ startOnLoad: true, securityLevel: 'strict' });
         <h1 id="project_title"><a href="/" aria-label="${escapeHtml(TITLE)} home">${escapeHtml(TITLE)}</a><button class="swe" type="button" aria-haspopup="dialog" aria-label="SWE: open pilot card" ${openCard('pilot')}>SWE</button></h1>
         <h2 id="project_tagline">${escapeHtml(TAGLINE)}</h2>
         <button class="profile-avatar" type="button" aria-haspopup="dialog" aria-label="Matteo Tosi: open callsign card" ${openCard('callsign')}>
-          <img src="https://avatars.githubusercontent.com/u/9614886?s=400" alt="Matteo Tosi" width="150" height="150">
+          <img src="https://avatars.githubusercontent.com/u/9614886?s=400" alt="Raruto" width="150" height="150">
         </button>
       </header>
     </div>

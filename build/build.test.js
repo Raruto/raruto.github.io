@@ -51,6 +51,10 @@ test('builds the Slate site with working homepage, archive, and extensionless ar
     assert.match(blackbird, /<meta name="description" content="The Lockheed SR-71 Blackbird/);
     assert.match(blackbird, /commandfor="sr-71-source" command="show-modal"/);
     assert.match(blackbird, /<dialog id="sr-71-source"[\s\S]*?href="https:\/\/airandspace\.si\.edu\/collection-objects\/lockheed-sr-71-blackbird\/nasm_A19920072000"/);
+    for (const id of ['mission', 'crew', 'airframe', 'engines', 'cruise', 'altitude']) {
+      assert.match(blackbird, new RegExp(`class="airframe-trigger"[^>]*commandfor="sr71-${id}" command="show-modal"`));
+      assert.match(blackbird, new RegExp(`<dialog id="sr71-${id}" class="card"[^>]*closedby="any"`));
+    }
     for (const page of [home, projects, archive, devlog]) {
       assert.equal((page.match(/<a href="\/sr-71\/">SR-71<\/a>/g) || []).length, 2);
     }
