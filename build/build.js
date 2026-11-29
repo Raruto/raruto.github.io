@@ -9,7 +9,7 @@ const ROOT = path.resolve(__dirname, '..');
 const TITLE = 'Matteo Tosi';
 const TAGLINE = '👋 hello fellow humans';
 const HOME_TITLE = `${TITLE} | Software Engineer @ G3W-SUITE`;
-const DESCRIPTION = '10+ years building 2D & 3D stuff for the web. Callsign Raruto.';
+const DESCRIPTION = 'Over a decade fighting enterprise maps. Callsign Raruto.';
 const DEFAULT_OUTPUT = path.join(ROOT, 'static');
 
 const rougeClasses = {
