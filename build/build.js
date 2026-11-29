@@ -325,11 +325,24 @@ function renderHomepage(entries, siteUrl, cssHash) {
   const latest = entries.slice(0, 5).map(entry =>
     `<li><a href="/blog/${escapeHtml(entry.name)}/">${escapeHtml(entry.title)} <span aria-hidden="true">&rarr;</span></a></li>`
   ).join('\n  ');
-  let content = replaceMarker(homepage, '<!-- homepage:readme-intro -->', renderMarkdown(readme.slice(0, contactsIndex)));
+  const intro = replaceMarker(renderMarkdown(readme.slice(0, contactsIndex)), '<a href="https://raruto.github.io/blog/2026-08/">workflows</a>',
+    `<button type="button" class="link" ${openCard('workflows')}>workflows</button>`);
+  let content = replaceMarker(homepage, '<!-- homepage:readme-intro -->', intro);
   content = replaceMarker(content, '<!-- homepage:latest-posts -->', `<ul class="latest-posts__list">\n  ${latest}\n</ul>`);
   content = replaceMarker(content, '<!-- homepage:readme-contacts -->', renderMarkdown(readme.slice(contactsIndex + contactsHeading.length)));
   content = replaceMarker(content, '<!-- hangar:count -->', String(AIRFRAMES));
-  return renderLayout(briefExternalLinks(content), TITLE, '/', siteUrl, cssHash, true);
+  const workflows = renderCard({
+    id: 'workflows', tag: 'Platform &middot; Workflows', title: 'Boring by design.',
+    body: 'Multi-container GIS stacks, reproducible dev environments, and CI/CD pipelines that turn a <code>git push</code> into tested packages and live deployments, without anyone babysitting the process.',
+    facts: [
+      ['Containers', 'Docker &middot; Docker Compose &middot; Multi-stage builds'],
+      ['CI/CD', 'GitHub Actions &middot; BDD &amp; unit suites &middot; Automated releases'],
+      ['Glue', 'GNU Make &middot; Git hooks &middot; Shell scripts'],
+      ['Targets', 'npm &middot; PyPI &middot; Packagist &middot; Docker Hub &middot; GitHub Pages'],
+      ['Debrief', '<a href="/blog/2026-08/">Docker Compose, meet GNU Make (1976) &rarr;</a>']
+    ]
+  });
+  return renderLayout(briefExternalLinks(content) + workflows, TITLE, '/', siteUrl, cssHash, true);
 }
 
 function copyStaticFiles(outputDir) {

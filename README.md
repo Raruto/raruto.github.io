@@ -13,6 +13,8 @@ Just another [human](https://www.linkedin.com/in/raruto) who happens to code.
 
 Pretending to understand [code](https://github.com/Raruto) for over a decade.
 
+Engineering [workflows](https://raruto.github.io/blog/2026-08/) so other devs can focus on code.
+
 Smoking enterprise [maps](https://github.com/g3w-suite) in the meantime.
 
 Peace, love, and lean code. ✌️

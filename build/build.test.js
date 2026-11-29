@@ -33,6 +33,9 @@ test('builds the Slate site with working homepage, archive, and extensionless ar
     assert.match(home, /<h1 id="project_title"><a href="\/" aria-label="Matteo Tosi home">Matteo Tosi<\/a><button class="swe"[^>]*commandfor="pilot" command="show-modal">SWE<\/button><\/h1>/);
     assert.match(home, /<dialog id="pilot" class="card"[^>]*closedby="any"[\s\S]*Software Engineer @ g3w-suite[\s\S]*<\/dialog>/);
     assert.match(home, /<div class="intro">[\s\S]*This is Raruto\.[\s\S]*<\/div>/);
+    assert.match(fs.readFileSync(path.join(__dirname, '..', 'README.md'), 'utf8'), /\[workflows\]\(https:\/\/raruto\.github\.io\/blog\/2026-08\/\)/);
+    assert.match(home, /<p>Automating boring <button type="button" class="link" commandfor="workflows" command="show-modal">workflows<\/button> so devs don't have to\.<\/p>/);
+    assert.match(home, /<dialog id="workflows" class="card" aria-labelledby="workflows-title" closedby="any">[\s\S]*?<h2 id="workflows-title">Boring by design\.<\/h2>[\s\S]*?<a href="\/blog\/2026-08\/">Docker Compose, meet GNU Make \(1976\) &rarr;<\/a>[\s\S]*?<\/dialog>/);
     for (const id of ['callsign', 'no-step', 'mach-3', 'rust-free', 'open-hatch', 'best-viewed', 'ground-crew']) {
       assert.match(home, new RegExp(`commandfor="${id}" command="show-modal"`));
       assert.match(home, new RegExp(`<dialog id="${id}" class="card"`));
