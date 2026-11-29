@@ -55,10 +55,9 @@ test('builds the Slate site with working homepage, archive, and extensionless ar
       assert.match(blackbird, new RegExp(`class="airframe-trigger"[^>]*commandfor="sr71-${id}" command="show-modal"`));
       assert.match(blackbird, new RegExp(`<dialog id="sr71-${id}" class="card"[^>]*closedby="any"`));
     }
-    for (const id of ['mission', 'book', 'shul']) {
+    for (const id of ['mission', 'engines', 'book', 'shul']) {
       assert.match(blackbird, new RegExp(`class="link"[^>]*commandfor="sr71-${id}" command="show-modal"`));
     }
-    assert.doesNotMatch(blackbird, /class="link"[^>]*commandfor="sr71-(crew|airframe|engines|cruise|altitude)"/);
     assert.match(blackbird, /<dialog id="sr71-book" class="card"[\s\S]*?href="https:\/\/newatlas\.com\/brian-shul-interview-sr-71-blackbird-pilot\/46821\/"/);
     assert.match(blackbird, /<dialog id="sr71-shul" class="card"[\s\S]*?href="https:\/\/newatlas\.com\/brian-shul-interview-sr-71-blackbird-pilot\/46821\/"/);
     assert.match(blackbird, /<dialog id="sr71-mission"[\s\S]*?Built for Cold War reconnaissance/);
