@@ -167,16 +167,16 @@ const CARDS = [
   { id: 'mach-3', tag: 'Stencil &middot; 02', title: 'Mach 3+ inside',
     body: 'SR-71 cruise speed. This site gets close by shipping almost nothing: plain HTML, one stylesheet, no framework.',
     facts: [['Mach 3', 'Not included.']] },
-  { id: 'leaflet', tag: 'Stencil &middot; 03', title: 'FLOSS powered',
+  { id: 'open-hatch', tag: 'Stencil &middot; 04', title: 'Open hatch',
     body: 'Most of my open-source mileage is Leaflet plugins. Maps that rotate, draw elevation profiles, and lately go 3D.',
     facts: [['Hangar', `<a href="/projects/">${AIRFRAMES} airframes &rarr;</a>`]] },
-  { id: 'hand-coded', tag: 'Stencil &middot; 04', title: 'Hand coded',
+  { id: 'rust-free', tag: 'Stencil &middot; 03', title: 'Rust free',
     body: 'No theme, no page builder. Markdown in, HTML out, one small Node script in between. Hand-rolled HTML, like it\'s 1999.',
     facts: [['Source', '<a href="https://github.com/Raruto/raruto.github.io">Raruto/raruto.github.io</a>']] },
   { id: 'best-viewed', tag: 'Stencil &middot; 05', title: 'Best viewed @ 85,000 ft',
     body: 'Roughly where the SR-71 cruised. Down here, any browser from this decade will do.' }
 ];
-const BADGES = [['no-step', 'No<br>step'], ['mach-3', 'Mach 3+<br>inside'], ['leaflet', 'FLOSS<br>powered'], ['hand-coded', 'Hand<br>coded'], ['best-viewed', 'Best viewed<br>@ 85,000 ft']];
+const BADGES = [['no-step', 'No<br>step'], ['mach-3', 'Mach 3+<br>inside'], ['rust-free', 'Rust<br>free'], ['open-hatch', 'Open<br>hatch'], ['best-viewed', 'Best viewed<br>@ 85,000 ft']];
 const BRIEFS = require('./briefs.json');
 const HANGAR = require('./hangar.json');
 CARDS.push({ id: 'ground-crew', ...BRIEFS['https://pages.github.com'] });
