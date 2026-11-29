@@ -25,7 +25,7 @@ test('builds the Slate site with working homepage, archive, and extensionless ar
     const codeSample = read('blog/2026-08/index.html');
 
     for (const page of [home, archive, devlog]) {
-      assert.match(page, /id="footer_wrap"[^>]*>\s*<div class="space-traffic" aria-hidden="true">\s*<span class="space-traveller space-traveller--satellite"><\/span>/);
+      assert.match(page, /id="footer_wrap"[^>]*>\s*<div class="space-traffic">\s*<a href="\/sr-71\/" class="space-traveller space-traveller--satellite" aria-label="Explore the SR-71 Blackbird"><\/a>/);
       assert.doesNotMatch(page, /space-traveller--ufo/);
     }
     assert.ok(result.articles > 100);
@@ -33,18 +33,27 @@ test('builds the Slate site with working homepage, archive, and extensionless ar
     assert.match(home, /<h1 id="project_title"><a href="\/" aria-label="Matteo Tosi home">Matteo Tosi<\/a><button class="swe"[^>]*commandfor="pilot" command="show-modal">SWE<\/button><\/h1>/);
     assert.match(home, /<dialog id="pilot" class="card"[^>]*closedby="any"[\s\S]*Software Engineer @ g3w-suite[\s\S]*<\/dialog>/);
     assert.match(home, /<div class="intro">[\s\S]*This is Raruto\.[\s\S]*<\/div>/);
-    for (const id of ['callsign', 'no-step', 'mach-3', 'leaflet', 'hand-coded', 'best-viewed', 'ground-crew']) {
+    for (const id of ['callsign', 'no-step', 'mach-3', 'rust-free', 'open-hatch', 'best-viewed', 'ground-crew']) {
       assert.match(home, new RegExp(`commandfor="${id}" command="show-modal"`));
       assert.match(home, new RegExp(`<dialog id="${id}" class="card"`));
     }
     // Site rule: on pages (not debriefs), external links only live inside cards.
     const projects = read('projects/index.html');
-    for (const page of [home, projects, archive, read('thank-you.html')]) {
+    const blackbird = read('sr-71/index.html');
+    for (const page of [home, projects, archive, read('thank-you.html'), blackbird]) {
       const outsideCards = page.replace(/<dialog[\s\S]*?<\/dialog>|<!--[\s\S]*?-->/g, '');
       assert.doesNotMatch(outsideCards, /<a href="https?:\/\/(?!example\.test\/|raruto\.github\.io\/")[^"]*"/);
       assert.doesNotMatch(page, /onclick=/);
     }
     assert.match(projects, /<button type="button" class="link" commandfor="airframe-raruto-github-io-leaflet-kmz" command="show-modal">leaflet-kmz<\/button>/);
+    assert.match(blackbird, /<h1 id="sr-71-blackbird">SR-71 Blackbird<\/h1>/);
+    assert.match(blackbird, /href="https:\/\/example\.test\/sr-71\/"/);
+    assert.match(blackbird, /<meta name="description" content="The Lockheed SR-71 Blackbird/);
+    assert.match(blackbird, /commandfor="sr-71-source" command="show-modal"/);
+    assert.match(blackbird, /<dialog id="sr-71-source"[\s\S]*?href="https:\/\/airandspace\.si\.edu\/collection-objects\/lockheed-sr-71-blackbird\/nasm_A19920072000"/);
+    for (const page of [home, projects, archive, devlog]) {
+      assert.equal((page.match(/<a href="\/sr-71\/">SR-71<\/a>/g) || []).length, 2);
+    }
     assert.match(projects, /<dialog id="airframe-raruto-github-io-leaflet-kmz"[\s\S]*?href="https:\/\/github\.com\/Raruto\/leaflet-kmz"/);
     assert.match(home, /id="header_wrap"/);
     assert.match(home, /leaflet-city-mapper/);

@@ -165,7 +165,7 @@ const CARDS = [
   { id: 'no-step', tag: 'Stencil &middot; 01', title: 'No step',
     body: 'On a real airframe it marks the panels your boot would punch through. Here it marks the parts held together with duct tape. Tread lightly.' },
   { id: 'mach-3', tag: 'Stencil &middot; 02', title: 'Mach 3+ inside',
-    body: 'SR-71 cruise speed. This site gets close by shipping almost nothing: plain HTML, one stylesheet, no framework.',
+    body: '<a href="/sr-71/">SR-71</a> cruise speed. This site gets close by shipping almost nothing: plain HTML, one stylesheet, no framework.',
     facts: [['Mach 3', 'Not included.']] },
   { id: 'open-hatch', tag: 'Stencil &middot; 04', title: 'Open hatch',
     body: 'Most of my open-source mileage is Leaflet plugins. Maps that rotate, draw elevation profiles, and lately go 3D.',
@@ -174,7 +174,7 @@ const CARDS = [
     body: 'No theme, no page builder. Markdown in, HTML out, one small Node script in between. Hand-rolled HTML, like it\'s 1999.',
     facts: [['Source', '<a href="https://github.com/Raruto/raruto.github.io">Raruto/raruto.github.io</a>']] },
   { id: 'best-viewed', tag: 'Stencil &middot; 05', title: 'Best viewed @ 85,000 ft',
-    body: 'Roughly where the SR-71 cruised. Down here, any browser from this decade will do.' }
+    body: 'Roughly where the <a href="/sr-71/">SR-71</a> cruised. Down here, any browser from this decade will do.' }
 ];
 const BADGES = [['no-step', 'No<br>step'], ['mach-3', 'Mach 3+<br>inside'], ['rust-free', 'Rust<br>free'], ['open-hatch', 'Open<br>hatch'], ['best-viewed', 'Best viewed<br>@ 85,000 ft']];
 const BRIEFS = require('./briefs.json');
@@ -229,7 +229,7 @@ function briefExternalLinks(html) {
   return page + [...cards.values()].join('\n');
 }
 
-function renderLayout(content, pageTitle, pageUrl, siteUrl, cssHash, isHome = false) {
+function renderLayout(content, pageTitle, pageUrl, siteUrl, cssHash, isHome = false, description = DESCRIPTION) {
   const canonical = new URL(pageUrl, `${siteUrl.replace(/\/+$/, '')}/`).href;
   const fullTitle = isHome ? HOME_TITLE : `${pageTitle} | ${TITLE}`;
   const seoTitle = isHome ? TITLE : pageTitle;
@@ -245,7 +245,7 @@ mermaid.initialize({ startOnLoad: true, securityLevel: 'strict' });
   const schema = {
     '@context': 'https://schema.org',
     '@type': isHome ? 'WebSite' : 'WebPage',
-    description: DESCRIPTION,
+    description,
     headline: seoTitle,
     ...(isHome ? { name: TITLE } : {}),
     url: canonical
@@ -261,8 +261,8 @@ mermaid.initialize({ startOnLoad: true, securityLevel: 'strict' });
     <meta name="generator" content="Node.js static build">
     <meta property="og:title" content="${escapeHtml(seoTitle)}">
     <meta property="og:locale" content="en_US">
-    <meta name="description" content="${escapeHtml(DESCRIPTION)}">
-    <meta property="og:description" content="${escapeHtml(DESCRIPTION)}">
+    <meta name="description" content="${escapeHtml(description)}">
+    <meta property="og:description" content="${escapeHtml(description)}">
     <link rel="canonical" href="${escapeHtml(canonical)}">
     <meta property="og:url" content="${escapeHtml(canonical)}">
     <meta property="og:site_name" content="${escapeHtml(TITLE)}">
@@ -287,8 +287,8 @@ mermaid.initialize({ startOnLoad: true, securityLevel: 'strict' });
       </section>
     </div>
     <div id="footer_wrap" class="outer">
-      <div class="space-traffic" aria-hidden="true">
-        <span class="space-traveller space-traveller--satellite"></span>
+      <div class="space-traffic">
+        <a href="/sr-71/" class="space-traveller space-traveller--satellite" aria-label="Explore the SR-71 Blackbird"></a>
       </div>
       <footer class="inner">
         <p class="ticker"><span>&#9733; under construction since 2016 &#9733; hand-rolled HTML, like it's 1999 &#9733;</span></p>
@@ -355,7 +355,7 @@ function isGeneratedPath(pathname) {
   const segments = pathname.split('/').filter(Boolean);
   return pathname === '/' || pathname === '/README.md' || pathname === '/thank-you.html' ||
     (segments.length === 1 && Boolean(path.extname(pathname))) ||
-    ['/assets', '/blog', '/cdn', '/examples', '/img'].some(root =>
+    ['/assets', '/blog', '/cdn', '/examples', '/img', '/sr-71'].some(root =>
       pathname === root || pathname.startsWith(`${root}/`));
 }
 
@@ -446,7 +446,7 @@ function buildSite({ outputDir = DEFAULT_OUTPUT, siteUrl = process.env.SITE_URL 
   }
 
   // thank-you.html keeps its extension: external form redirects point to it.
-  const rootPages = { 'thank-you.md': 'thank-you.html', 'projects.md': 'projects/index.html' };
+  const rootPages = { 'thank-you.md': 'thank-you.html', 'projects.md': 'projects/index.html', 'sr-71.md': 'sr-71/index.html' };
   for (const [rootPage, output] of Object.entries(rootPages)) {
     const source = path.join(ROOT, rootPage);
     fs.copyFileSync(source, path.join(destination, rootPage));
@@ -454,7 +454,7 @@ function buildSite({ outputDir = DEFAULT_OUTPUT, siteUrl = process.env.SITE_URL 
     const title = page.data.title || TITLE;
     const content = briefExternalLinks(`${page.data.title ? breadcrumbs(title, true) : ''}${renderMarkdown(page.content)}`);
     fs.mkdirSync(path.dirname(path.join(destination, output)), { recursive: true });
-    fs.writeFileSync(path.join(destination, output), renderLayout(content, title, `/${output.replace(/index\.html$/, '')}`, siteUrl, cssHash));
+    fs.writeFileSync(path.join(destination, output), renderLayout(content, title, `/${output.replace(/index\.html$/, '')}`, siteUrl, cssHash, false, page.data.description || DESCRIPTION));
     generatedPages.push(output);
   }
   validateLocalLinks(destination, generatedPages, siteUrl);
