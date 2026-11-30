@@ -20,6 +20,7 @@ test('builds the Slate site with working homepage, archive, and extensionless ar
     const result = buildSite({ outputDir: output, siteUrl: 'https://example.test' });
     const read = file => fs.readFileSync(path.join(output, file), 'utf8');
     const home = read('index.html');
+    const wingmen = read('people/index.html');
     const archive = read('blog/index.html');
     const devlog = read('blog/2026-11/index.html');
     const codeSample = read('blog/2026-08/index.html');
@@ -33,8 +34,37 @@ test('builds the Slate site with working homepage, archive, and extensionless ar
     assert.match(home, /<h1 id="project_title"><a href="\/" aria-label="Matteo Tosi home">Matteo Tosi<\/a><button class="swe"[^>]*commandfor="pilot" command="show-modal">SWE<\/button><\/h1>/);
     assert.match(home, /<dialog id="pilot" class="card"[^>]*closedby="any"[\s\S]*Software Engineer @ g3w-suite[\s\S]*<\/dialog>/);
     assert.match(home, /<div class="intro">[\s\S]*This is Raruto\.[\s\S]*<\/div>/);
+    assert.match(home, /<h2>Hangar<\/h2>[\s\S]*<h2>Wingmen<\/h2>[\s\S]*<h2>Comms<\/h2>/);
+    assert.match(home, /<a href="\/people\/">Meet the crew &rarr;<\/a>/);
+    assert.doesNotMatch(home, /airframe-github-com-(?:tomjn|tmcw|afragen|zornade|andersnoren|mourner|ivansanchez)/);
+    assert.match(wingmen, /<h1 id="people">People<\/h1>/);
+    assert.match(wingmen, /href="https:\/\/example\.test\/people\/"/);
+    const peopleSource = fs.readFileSync(path.join(__dirname, '..', 'people.md'), 'utf8');
+    for (const [profile, name] of [
+      ['tomjn', 'Tom J Nowell'],
+      ['tmcw', 'Tom MacWright'],
+      ['afragen', 'Andy Fragen'],
+      ['zornade', 'Enrico Pascatti'],
+      ['andersnoren', 'Anders Norén'],
+      ['mourner', 'Volodymyr Agafonkin'],
+      ['IvanSanchez', 'Iván Sánchez'],
+      ['MrMufflon', 'Felix Bache'],
+      ['lonvia', 'Sarah Hoffmann'],
+      ['aheinze', 'Arthur Heinze'],
+      ['ghtmtt', 'Matteo Ghetta'],
+      ['mbanzi', 'Massimo Banzi'],
+      ['volterra79', 'Francesco Boccacci']
+    ]) {
+      const id = profile.toLowerCase();
+      assert.match(peopleSource, new RegExp(`<dialog id="airframe-github-com-${id}" class="card"`));
+      assert.match(wingmen, new RegExp(`<button type="button" class="link" commandfor="airframe-github-com-${id}" command="show-modal">${name}</button>`));
+      assert.match(wingmen, new RegExp(`<dialog id="airframe-github-com-${id}" class="card"[^>]*closedby="any">(?:(?!</dialog>)[\\s\\S])*?<a href="https://github\\.com/${profile}">`));
+    }
+    assert.match(wingmen, /<dialog id="airframe-github-com-tmcw"[^>]*>(?:(?!<\/dialog>)[\s\S])*?<a href="https:\/\/github\.com\/placemark\/togeojson">togeojson<\/a>/);
+    assert.match(wingmen, /<dialog id="airframe-github-com-ivansanchez"[^>]*>(?:(?!<\/dialog>)[\s\S])*?<a href="https:\/\/github\.com\/IvanSanchez\/Leaflet\.gl">Leaflet\.gl<\/a>/);
+    assert.match(wingmen, /<dialog id="airframe-github-com-ghtmtt"[^>]*>(?:(?!<\/dialog>)[\s\S])*?<a href="https:\/\/github\.com\/faunalia\/trackprofile2web">trackprofile2web<\/a>/);
     assert.match(fs.readFileSync(path.join(__dirname, '..', 'README.md'), 'utf8'), /\[workflows\]\(https:\/\/raruto\.github\.io\/blog\/2026-08\/\)/);
-    assert.match(home, /<p>Automating boring <button type="button" class="link" commandfor="workflows" command="show-modal">workflows<\/button> so devs don't have to\.<\/p>/);
+    assert.match(home, /<button type="button" class="link" commandfor="workflows" command="show-modal">workflows<\/button>/);
     assert.match(home, /<dialog id="workflows" class="card" aria-labelledby="workflows-title" closedby="any">[\s\S]*?<h2 id="workflows-title">Boring by design\.<\/h2>[\s\S]*?<a href="\/blog\/2026-08\/">Docker Compose, meet GNU Make \(1976\) &rarr;<\/a>[\s\S]*?<\/dialog>/);
     for (const id of ['callsign', 'no-step', 'mach-3', 'rust-free', 'open-hatch', 'best-viewed', 'ground-crew']) {
       assert.match(home, new RegExp(`commandfor="${id}" command="show-modal"`));
@@ -43,7 +73,9 @@ test('builds the Slate site with working homepage, archive, and extensionless ar
     // Site rule: on pages (not debriefs), external links only live inside cards.
     const projects = read('projects/index.html');
     const blackbird = read('sr-71/index.html');
-    for (const page of [home, projects, archive, read('thank-you.html'), blackbird]) {
+    assert.match(projects, /<h1 id="projects">Projects<\/h1>/);
+    assert.match(archive, /<h1 id="blog">Blog<\/h1>/);
+    for (const page of [home, projects, wingmen, archive, read('thank-you.html'), blackbird]) {
       const outsideCards = page.replace(/<dialog[\s\S]*?<\/dialog>|<!--[\s\S]*?-->/g, '');
       assert.doesNotMatch(outsideCards, /<a href="https?:\/\/(?!example\.test\/|raruto\.github\.io\/")[^"]*"/);
       assert.doesNotMatch(page, /onclick=/);

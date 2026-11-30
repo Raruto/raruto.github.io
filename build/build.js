@@ -369,7 +369,7 @@ function isGeneratedPath(pathname) {
   const segments = pathname.split('/').filter(Boolean);
   return pathname === '/' || pathname === '/README.md' || pathname === '/thank-you.html' ||
     (segments.length === 1 && Boolean(path.extname(pathname))) ||
-    ['/assets', '/blog', '/cdn', '/examples', '/img', '/sr-71'].some(root =>
+    ['/assets', '/blog', '/cdn', '/examples', '/img', '/sr-71', '/people'].some(root =>
       pathname === root || pathname.startsWith(`${root}/`));
 }
 
@@ -460,7 +460,7 @@ function buildSite({ outputDir = DEFAULT_OUTPUT, siteUrl = process.env.SITE_URL 
   }
 
   // thank-you.html keeps its extension: external form redirects point to it.
-  const rootPages = { 'thank-you.md': 'thank-you.html', 'projects.md': 'projects/index.html', 'sr-71.md': 'sr-71/index.html' };
+  const rootPages = { 'thank-you.md': 'thank-you.html', 'projects.md': 'projects/index.html', 'sr-71.md': 'sr-71/index.html', 'people.md': 'people/index.html' };
   for (const [rootPage, output] of Object.entries(rootPages)) {
     const source = path.join(ROOT, rootPage);
     fs.copyFileSync(source, path.join(destination, rootPage));

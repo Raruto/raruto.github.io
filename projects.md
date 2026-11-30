@@ -2,7 +2,7 @@
 title: Projects
 ---
 
-# Hangar
+# Projects
 
 Everything I shipped and didn't delete. Grouped by family, newest first. Some still fly, some are parked with the engines out.
 

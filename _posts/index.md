@@ -3,7 +3,7 @@ title: Blog
 permalink: /blog/
 ---
 
-# Flight log
+# Blog
 
 One debrief a month, give or take, since 2016. What shipped, what broke, and why I bothered. Newest first.
 
