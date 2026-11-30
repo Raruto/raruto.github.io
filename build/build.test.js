@@ -58,8 +58,11 @@ test('builds the Slate site with working homepage, archive, and extensionless ar
       const id = profile.toLowerCase();
       assert.match(peopleSource, new RegExp(`<dialog id="airframe-github-com-${id}" class="card"`));
       assert.match(wingmen, new RegExp(`<button type="button" class="link" commandfor="airframe-github-com-${id}" command="show-modal">${name}</button>`));
+      assert.match(wingmen, new RegExp(`<li>(?:(?!</li>)[\\s\\S])*?<img class="airframes__avatar" src="https://github\\.com/${profile}\\.png\\?size=160" alt=""(?:(?!</li>)[\\s\\S])*?commandfor="airframe-github-com-${id}"`));
       assert.match(wingmen, new RegExp(`<dialog id="airframe-github-com-${id}" class="card"[^>]*closedby="any">(?:(?!</dialog>)[\\s\\S])*?<a href="https://github\\.com/${profile}">`));
+      assert.match(wingmen, new RegExp(`<dialog id="airframe-github-com-${id}"[^>]*>(?:(?!</dialog>)[\\s\\S])*?<img class="card__avatar" src="https://github\\.com/${profile}\\.png\\?size=160" alt=""`));
     }
+    assert.match(wingmen, /<figcaption>Zornade's GitHub avatar<\/figcaption>/);
     assert.match(wingmen, /<dialog id="airframe-github-com-tmcw"[^>]*>(?:(?!<\/dialog>)[\s\S])*?<a href="https:\/\/github\.com\/placemark\/togeojson">togeojson<\/a>/);
     assert.match(wingmen, /<dialog id="airframe-github-com-ivansanchez"[^>]*>(?:(?!<\/dialog>)[\s\S])*?<a href="https:\/\/github\.com\/IvanSanchez\/Leaflet\.gl">Leaflet\.gl<\/a>/);
     assert.match(wingmen, /<dialog id="airframe-github-com-ghtmtt"[^>]*>(?:(?!<\/dialog>)[\s\S])*?<a href="https:\/\/github\.com\/faunalia\/trackprofile2web">trackprofile2web<\/a>/);
