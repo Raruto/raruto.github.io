@@ -24,7 +24,7 @@ Builders, thinkers, and folks whose work keeps me honest.
 <ul class="airframes airframes--compact airframes--people">
   <li><img class="airframes__avatar" src="https://github.com/aheinze.png?size=160" alt="" width="48" height="48" loading="lazy" referrerpolicy="no-referrer"><span class="airframes__tail">CMS &middot; PHP</span><button type="button" class="link" commandfor="airframe-github-com-aheinze" command="show-modal">Arthur Heinze</button><p>Self-hosted, API-first CMS, years before JAMstack became a thing.</p></li>
   <li><img class="airframes__avatar" src="https://github.com/tomjn.png?size=160" alt="" width="48" height="48" loading="lazy" referrerpolicy="no-referrer"><span class="airframes__tail">WordPress &middot; PHP</span><button type="button" class="link" commandfor="airframe-github-com-tomjn" command="show-modal">Tom J Nowell</button><p>Composerpress: my first pull request found a home here.</p></li>
-  <li><img class="airframes__avatar" src="https://github.com/afragen.png?size=160" alt="" width="48" height="48" loading="lazy" referrerpolicy="no-referrer"><span class="airframes__tail">WordPress &middot; Git</span><button type="button" class="link" commandfor="airframe-github-com-afragen" command="show-modal">Andy Fragen</button><p>Git updates and dependencies for WordPress. I sent patches.</p></li>
+  <li><img class="airframes__avatar" src="https://github.com/afragen.png?size=160" alt="" width="48" height="48" loading="lazy" referrerpolicy="no-referrer"><span class="airframes__tail">WordPress &middot; Git</span><button type="button" class="link" commandfor="airframe-github-com-afragen" command="show-modal">Andy Fragen</button><p>Push to Git, click update in WordPress. Glad I helped out.</p></li>
   <li><img class="airframes__avatar" src="https://github.com/andersnoren.png?size=160" alt="" width="48" height="48" loading="lazy" referrerpolicy="no-referrer"><span class="airframes__tail">WordPress &middot; Design</span><button type="button" class="link" commandfor="airframe-github-com-andersnoren" command="show-modal">Anders Norén</button><p>He made Radcliffe. I helped translate it into Italian.</p></li>
 </ul>
 
@@ -117,7 +117,7 @@ Builders, thinkers, and folks whose work keeps me honest.
   <p class="card__tag">WordPress &middot; Git</p>
   <h2 id="airframe-github-com-afragen-title">Andy Fragen</h2>
   <img class="card__avatar" src="https://github.com/afragen.png?size=160" alt="" width="80" height="80" loading="lazy" referrerpolicy="no-referrer">
-  <p>Git Updater updates WordPress plugins and themes from Git hosts. WP Dependency Installer handles plugin dependencies. I sent patches to both, and to Local Development.</p>
+  <p>Plugins and themes outside WordPress.org don't get updates. Andy's tools pull updates from Git and install any required dependencies. Stubborn maintainer, yet I somehow got a few patches merged. I was even credited as co-author on one of them.</p>
   <dl>
     <dt>Projects</dt><dd><a href="https://github.com/afragen/git-updater">Git Updater</a> &middot; <a href="https://github.com/afragen/wp-dependency-installer">WP Dependency Installer</a></dd>
     <dt>Debrief</dt><dd><a href="/blog/2020-01/">Local development &rarr;</a></dd>
