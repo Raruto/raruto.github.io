@@ -12,6 +12,8 @@ Builders, thinkers, and folks whose work keeps me honest.
   <li><img class="airframes__avatar" src="https://github.com/IvanSanchez.png?size=160" alt="" width="48" height="48" loading="lazy" referrerpolicy="no-referrer"><span class="airframes__tail">Maps &middot; Leaflet</span><button type="button" class="link" commandfor="airframe-github-com-ivansanchez" command="show-modal">Iván Sánchez</button><p>Leaflet internals, WebGL experiments, and maps that refuse to stay north-up.</p></li>
   <li><img class="airframes__avatar" src="https://github.com/MrMufflon.png?size=160" alt="" width="48" height="48" loading="lazy" referrerpolicy="no-referrer"><span class="airframes__tail">Maps &middot; Leaflet</span><button type="button" class="link" commandfor="airframe-github-com-mrmufflon" command="show-modal">Felix Bache</button><p>His elevation plugin gave tracks a second dimension.</p></li>
   <li><img class="airframes__avatar" src="https://github.com/tmcw.png?size=160" alt="" width="48" height="48" loading="lazy" referrerpolicy="no-referrer"><span class="airframes__tail">Maps &middot; Open data</span><button type="button" class="link" commandfor="airframe-github-com-tmcw" command="show-modal">Tom MacWright</button><p>KML, GPX, TCX in. GeoJSON out. Thanks, togeojson.</p></li>
+  <li><img class="airframes__avatar" src="https://github.com/mbostock.png?size=160" alt="" width="48" height="48" loading="lazy" referrerpolicy="no-referrer"><span class="airframes__tail">Data &middot; Visualization</span><button type="button" class="link" commandfor="airframe-github-com-mbostock" command="show-modal">Mike Bostock</button><p>A data visionary: years before reactive frameworks were even a thing.</p></li>
+  <li><img class="airframes__avatar" src="https://github.com/drhsqlite.png?size=160" alt="" width="48" height="48" loading="lazy" referrerpolicy="no-referrer"><span class="airframes__tail">Data &middot; Storage</span><button type="button" class="link" commandfor="airframe-github-com-drhsqlite" command="show-modal">Richard Hipp</button><p>Serverless pioneer: he put a serious database in every phone, browser and pocket-sized app.</p></li>
   <li><img class="airframes__avatar" src="https://github.com/lonvia.png?size=160" alt="" width="48" height="48" loading="lazy" referrerpolicy="no-referrer"><span class="airframes__tail">Maps &middot; OpenStreetMap</span><button type="button" class="link" commandfor="airframe-github-com-lonvia" command="show-modal">Sarah Hoffmann</button><p>OpenStreetMap routes, marked and ready to explore.</p></li>
   <li><img class="airframes__avatar" src="https://github.com/ghtmtt.png?size=160" alt="" width="48" height="48" loading="lazy" referrerpolicy="no-referrer"><span class="airframes__tail">GIS &middot; QGIS</span><button type="button" class="link" commandfor="airframe-github-com-ghtmtt" command="show-modal">Matteo Ghetta</button><p>We built my first QGIS plugin together.</p></li>
   <li><img class="airframes__avatar" src="https://github.com/volterra79.png?size=160" alt="" width="48" height="48" loading="lazy" referrerpolicy="no-referrer"><span class="airframes__tail">GIS &middot; WebGIS</span><button type="button" class="link" commandfor="airframe-github-com-volterra79" command="show-modal">Francesco Boccacci</button><p>We grew together, one WebGIS at a time.</p></li>
@@ -172,6 +174,30 @@ Builders, thinkers, and folks whose work keeps me honest.
     <dt>Theme</dt><dd><a href="https://wordpress.org/themes/radcliffe/">Radcliffe</a></dd>
     <dt>Website</dt><dd><a href="https://andersnoren.se/">andersnoren.se</a></dd>
     <dt>GitHub</dt><dd><a href="https://github.com/andersnoren">github.com/andersnoren</a></dd>
+  </dl>
+</dialog>
+
+<dialog id="airframe-github-com-mbostock" class="card" aria-labelledby="airframe-github-com-mbostock-title" closedby="any">
+  <form method="dialog"><button aria-label="Close card">&times; eject</button></form>
+  <p class="card__tag">Data &middot; Visualization</p>
+  <h2 id="airframe-github-com-mbostock-title">Mike Bostock</h2>
+  <img class="card__avatar" src="https://github.com/mbostock.png?size=160" alt="" width="80" height="80" loading="lazy" referrerpolicy="no-referrer">
+  <p>Mike created D3.js and Observable. He basically invented modern data journalism and reshaped how the web draws charts and maps. A quiet legend with zero rockstar ego.</p>
+  <dl>
+    <dt>Projects</dt><dd><a href="https://d3js.org/">D3</a> &middot; <a href="https://observablehq.com/">Observable</a></dd>
+    <dt>GitHub</dt><dd><a href="https://github.com/mbostock">github.com/mbostock</a></dd>
+  </dl>
+</dialog>
+
+<dialog id="airframe-github-com-drhsqlite" class="card" aria-labelledby="airframe-github-com-drhsqlite-title" closedby="any">
+  <form method="dialog"><button aria-label="Close card">&times; eject</button></form>
+  <p class="card__tag">Data &middot; SQLite</p>
+  <h2 id="airframe-github-com-drhsqlite-title">Richard Hipp</h2>
+  <img class="card__avatar" src="https://github.com/drhsqlite.png?size=160" alt="" width="80" height="80" loading="lazy" referrerpolicy="no-referrer">
+  <p>Richard created SQLite. Instead of another heavy database server, he packed full SQL into a single file. It ended up inside almost every device on Earth—proof that boring, well-built tools quietly change the world.</p>
+  <dl>
+    <dt>Project</dt><dd><a href="https://www.sqlite.org/">SQLite</a></dd>
+    <dt>GitHub</dt><dd><a href="https://github.com/drhsqlite">github.com/drhsqlite</a></dd>
   </dl>
 </dialog>
 
