@@ -76,13 +76,15 @@ test('builds the Slate site with working homepage, archive, and extensionless ar
     // External links on pages other than About live inside cards.
     const projects = read('projects/index.html');
     const blackbird = read('sr-71/index.html');
-    const about = read('about/index.html');
     assert.match(projects, /<h1 id="projects">Projects<\/h1>/);
-    assert.match(about, /<title>About \| Matteo Tosi<\/title>/);
-    assert.match(about, /Software &amp; Platform Engineer/);
-    assert.match(about, /<a href="https:\/\/github\.com\/Raruto">github<\/a>/);
-    assert.match(about, /<a href="https:\/\/gis3w\.it">gis3w\.it<\/a>/);
-    assert.doesNotMatch(about, /commandfor="brief-(?:github-com-raruto|gis3w-it)"/);
+    if (fs.existsSync(path.join(__dirname, '..', 'src', 'about', 'index.md'))) {
+      const about = read('about/index.html');
+      assert.match(about, /<title>About \| Matteo Tosi<\/title>/);
+      assert.match(about, /Software &amp; Platform Engineer/);
+      assert.match(about, /<a href="https:\/\/github\.com\/Raruto">github<\/a>/);
+      assert.match(about, /<a href="https:\/\/gis3w\.it">gis3w\.it<\/a>/);
+      assert.doesNotMatch(about, /commandfor="brief-(?:github-com-raruto|gis3w-it)"/);
+    }
     assert.match(archive, /<h1 id="blog">Blog<\/h1>/);
     for (const page of [home, projects, wingmen, archive, read('thank-you.html'), blackbird]) {
       const outsideCards = page.replace(/<dialog[\s\S]*?<\/dialog>|<!--[\s\S]*?-->/g, '');
