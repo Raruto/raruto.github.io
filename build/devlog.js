@@ -69,7 +69,7 @@ function monthsBetween(start, end) {
 
 function monthPaths(start, root = ROOT) {
   const date = new Date(start).toISOString().slice(0, 7);
-  return { published: path.join(root, '_posts', date.slice(0, 4), `${date}.md`) };
+  return { published: path.join(root, 'src', 'blog', date.slice(0, 4), `${date}.md`) };
 }
 
 function readMonth(start, root = ROOT) {

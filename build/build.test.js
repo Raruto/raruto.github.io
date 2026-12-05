@@ -39,7 +39,7 @@ test('builds the Slate site with working homepage, archive, and extensionless ar
     assert.doesNotMatch(home, /airframe-github-com-(?:tomjn|tmcw|afragen|zornade|andersnoren|mourner|ivansanchez)/);
     assert.match(wingmen, /<h1 id="people">People<\/h1>/);
     assert.match(wingmen, /href="https:\/\/example\.test\/people\/"/);
-    const peopleSource = fs.readFileSync(path.join(__dirname, '..', 'people.md'), 'utf8');
+    const peopleSource = fs.readFileSync(path.join(__dirname, '..', 'src', 'people.md'), 'utf8');
     for (const [profile, name] of [
       ['tomjn', 'Tom J Nowell'],
       ['tmcw', 'Tom MacWright'],
@@ -73,14 +73,20 @@ test('builds the Slate site with working homepage, archive, and extensionless ar
       assert.match(home, new RegExp(`commandfor="${id}" command="show-modal"`));
       assert.match(home, new RegExp(`<dialog id="${id}" class="card"`));
     }
-    // Site rule: on pages (not debriefs), external links only live inside cards.
+    // External links on pages other than About live inside cards.
     const projects = read('projects/index.html');
     const blackbird = read('sr-71/index.html');
+    const about = read('about/index.html');
     assert.match(projects, /<h1 id="projects">Projects<\/h1>/);
+    assert.match(about, /<title>About \| Matteo Tosi<\/title>/);
+    assert.match(about, /Software &amp; Platform Engineer/);
+    assert.match(about, /<a href="https:\/\/github\.com\/Raruto">github<\/a>/);
+    assert.match(about, /<a href="https:\/\/gis3w\.it">gis3w\.it<\/a>/);
+    assert.doesNotMatch(about, /commandfor="brief-(?:github-com-raruto|gis3w-it)"/);
     assert.match(archive, /<h1 id="blog">Blog<\/h1>/);
     for (const page of [home, projects, wingmen, archive, read('thank-you.html'), blackbird]) {
       const outsideCards = page.replace(/<dialog[\s\S]*?<\/dialog>|<!--[\s\S]*?-->/g, '');
-      assert.doesNotMatch(outsideCards, /<a href="https?:\/\/(?!example\.test\/|raruto\.github\.io\/")[^"]*"/);
+      assert.doesNotMatch(outsideCards, /<a href="https?:\/\/(?!(?:example\.test|raruto\.github\.io)(?:\/|"))[^"]*"/);
       assert.doesNotMatch(page, /onclick=/);
     }
     assert.match(projects, /<button type="button" class="link" commandfor="airframe-raruto-github-io-leaflet-kmz" command="show-modal">leaflet-kmz<\/button>/);
@@ -139,6 +145,7 @@ test('builds the Slate site with working homepage, archive, and extensionless ar
     assert.equal(articleDirectories.length, result.articles);
     assert.ok(articleDirectories.every(entry => fs.existsSync(path.join(output, 'blog', entry.name, 'index.html'))));
     assert.ok(!fs.existsSync(path.join(output, '_drafts')));
+    assert.ok(!fs.existsSync(path.join(output, 'index', 'index.html')));
   } finally {
     fs.rmSync(temporary, { recursive: true, force: true });
   }

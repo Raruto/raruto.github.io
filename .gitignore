@@ -3,3 +3,5 @@ node_modules/
 !static/assets/
 !static/img/
 !static/examples/
+
+src/about

@@ -44,10 +44,10 @@ test('previous complete UTC week, including boundaries and unsorted events', () 
   assert.match(entries[1].line, /&lt;script&gt;&#123;% raw %&#125;&lt;\/script&gt;/);
 });
 
-test('stores monthly posts in the repository root without a draft path', () => {
+test('stores monthly posts in src/blog without a draft path', () => {
   const { published } = monthPaths(Date.parse('2026-10-01T00:00:00Z'));
   const root = path.join(__dirname, '..');
-  assert.equal(published, path.join(root, '_posts', '2026', '2026-10.md'));
+  assert.equal(published, path.join(root, 'src', 'blog', '2026', '2026-10.md'));
   assert.equal(Object.hasOwn(monthPaths(Date.parse('2026-10-01T00:00:00Z')), 'draft'), false);
 });
 
@@ -135,7 +135,7 @@ test('writes monthly posts without layout/title/activity metadata and protects m
     const start = Date.parse('2026-10-01T00:00:00Z');
     const post = '# Example\n\nPost body\n';
     const file = publishMonth(start, post, dir);
-    assert.equal(file, path.join(dir, '_posts', '2026', '2026-10.md'));
+    assert.equal(file, path.join(dir, 'src', 'blog', '2026', '2026-10.md'));
     assert.match(fs.readFileSync(file, 'utf8'), /^---\nbodyHash: [a-f\d]{64}\n---$/m);
     assert.match(fs.readFileSync(file, 'utf8'), /^bodyHash: [a-f\d]{64}$/m);
     assert.doesNotMatch(fs.readFileSync(file, 'utf8'), /^(?:layout|title|activity):/m);
@@ -168,13 +168,13 @@ test('weekly update summarizes the available feed by month without storing event
     assert.match(reports[0], /2026-12-01/);
     assert.match(reports[1], /2027-01-01/);
     assert.doesNotMatch(reports[1], /2027-01-04/);
-    assert.deepEqual(fs.readdirSync(path.join(dir, '_posts')).sort(), ['2026', '2027']);
-    assert.deepEqual(fs.readdirSync(path.join(dir, '_posts', '2026')), ['2026-12.md']);
-    assert.deepEqual(fs.readdirSync(path.join(dir, '_posts', '2027')), ['2027-01.md']);
+    assert.deepEqual(fs.readdirSync(path.join(dir, 'src', 'blog')).sort(), ['2026', '2027']);
+    assert.deepEqual(fs.readdirSync(path.join(dir, 'src', 'blog', '2026')), ['2026-12.md']);
+    assert.deepEqual(fs.readdirSync(path.join(dir, 'src', 'blog', '2027')), ['2027-01.md']);
     updateMonths(start, end, events, 'token', dir, () => '# Updated title\n\n[updated](https://github.com/owner/repo)');
-    assert.match(fs.readFileSync(path.join(dir, '_posts', '2027', '2027-01.md'), 'utf8'), /\[updated\]/);
-    assert.doesNotMatch(fs.readFileSync(path.join(dir, '_posts', '2027', '2027-01.md'), 'utf8'), /^(?:layout|title|activity):/m);
-    assert.match(fs.readFileSync(path.join(dir, '_posts', '2027', '2027-01.md'), 'utf8'), /^bodyHash: [a-f\d]{64}$/m);
+    assert.match(fs.readFileSync(path.join(dir, 'src', 'blog', '2027', '2027-01.md'), 'utf8'), /\[updated\]/);
+    assert.doesNotMatch(fs.readFileSync(path.join(dir, 'src', 'blog', '2027', '2027-01.md'), 'utf8'), /^(?:layout|title|activity):/m);
+    assert.match(fs.readFileSync(path.join(dir, 'src', 'blog', '2027', '2027-01.md'), 'utf8'), /^bodyHash: [a-f\d]{64}$/m);
     assert.deepEqual(Object.keys(readMonth(Date.parse('2027-01-01T00:00:00Z'), dir).data), ['bodyHash']);
   } finally {
     fs.rmSync(dir, { recursive: true, force: true });

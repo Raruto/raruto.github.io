@@ -4,7 +4,7 @@ const { resolveTokens } = require('./devlog');
 
 const ROOT = path.join(__dirname, '..');
 const OUTPUT = path.join(__dirname, 'hangar.json');
-const SOURCES = ['projects.md', 'index.html'];
+const SOURCES = [path.join('src', 'projects.md'), path.join('src', 'index.md')];
 
 function airframeUrls(sources = SOURCES.map(file => fs.readFileSync(path.join(ROOT, file), 'utf8'))) {
   const urls = new Set();

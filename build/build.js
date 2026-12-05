@@ -93,7 +93,7 @@ function articleTitle(source, file) {
 }
 
 function readBlogEntries() {
-  const root = path.join(ROOT, '_posts');
+  const root = path.join(ROOT, 'src', 'blog');
   const files = [];
   function walk(directory) {
     for (const entry of fs.readdirSync(directory, { withFileTypes: true })) {
@@ -114,6 +114,19 @@ function readBlogEntries() {
       content: parsed.content
     };
   }).sort((a, b) => b.filename.localeCompare(a.filename));
+}
+
+function rootPageEntries() {
+  const source = path.join(ROOT, 'src');
+  return fs.readdirSync(source, { withFileTypes: true }).flatMap(entry => {
+    if (entry.isFile() && entry.name.endsWith('.md') && entry.name !== 'index.md') {
+      return [[entry.name, entry.name === 'thank-you.md' ? 'thank-you.html' : `${entry.name.slice(0, -3)}/index.html`]];
+    }
+    if (entry.isDirectory() && entry.name !== 'blog' && fs.existsSync(path.join(source, entry.name, 'index.md'))) {
+      return [[path.join(entry.name, 'index.md'), `${entry.name}/index.html`]];
+    }
+    return [];
+  });
 }
 
 function renderArchive(entries) {
@@ -155,7 +168,7 @@ function breadcrumbs(title, isArchive) {
 }
 
 // Header/footer click-to-open cards. Copy is trusted static HTML.
-const AIRFRAMES = (fs.readFileSync(path.join(ROOT, 'projects.md'), 'utf8').match(/class="airframes__tail"/g) || []).length;
+const AIRFRAMES = (fs.readFileSync(path.join(ROOT, 'src', 'projects.md'), 'utf8').match(/class="airframes__tail"/g) || []).length;
 const CARDS = [
   { id: 'pilot', tag: 'Pilot ID &middot; SWE', title: 'Software Engineer @ g3w-suite',
     body: 'Over a decade fighting enterprise maps. Day job: getting QGIS projects to fly on the web.',
@@ -257,7 +270,7 @@ mermaid.initialize({ startOnLoad: true, securityLevel: 'strict' });
     <meta charset="utf-8">
     <meta http-equiv="X-UA-Compatible" content="IE=edge">
     <meta name="viewport" content="width=device-width,maximum-scale=2">
-    <link rel="stylesheet" type="text/css" media="screen" href="/assets/css/style.css?v=${cssHash}">
+    <link rel="stylesheet" type="text/css" href="/assets/css/style.css?v=${cssHash}">
     <title>${escapeHtml(fullTitle)}</title>
     <meta name="generator" content="Node.js static build">
     <meta property="og:title" content="${escapeHtml(seoTitle)}">
@@ -292,7 +305,7 @@ mermaid.initialize({ startOnLoad: true, securityLevel: 'strict' });
         <a href="/sr-71/" class="space-traveller space-traveller--satellite" aria-label="Explore the SR-71 Blackbird"></a>
       </div>
       <footer class="inner">
-        <p class="ticker"><span>&#9733; under construction since 2016 &#9733; hand-rolled HTML, like it's 1999 &#9733;</span></p>
+        <p class="ticker"><span>&#9733; under construction since 2016 &#9733; hand-rolled, like it's 1999 &#9733;</span></p>
         <p class="badges">${BADGES.map(([id, label]) => `<button type="button" aria-haspopup="dialog" ${openCard(id)}>${label}</button>`).join('')}</p>
         <p>Mach 3 not included. Served by <button type="button" class="link" ${openCard('ground-crew')}>GitHub Pages</button>.</p>
       </footer>
@@ -321,7 +334,7 @@ function renderHomepage(entries, siteUrl, cssHash) {
   const contactsHeading = '## Contacts';
   const contactsIndex = readme.indexOf(contactsHeading);
   if (contactsIndex < 0) throw new Error('README.md is missing the Contacts section');
-  const homepage = fs.readFileSync(path.join(ROOT, 'index.html'), 'utf8');
+  const homepage = fs.readFileSync(path.join(ROOT, 'src', 'index.md'), 'utf8');
   const latestEntries = entries.slice(0, 5);
   const latest = latestEntries.map(entry =>
     `<li><a href="/blog/${escapeHtml(entry.name)}/">${escapeHtml(entry.title)} <span aria-hidden="true">&rarr;</span></a></li>`
@@ -369,9 +382,11 @@ function clearGeneratedFiles(outputDir) {
 
 function isGeneratedPath(pathname) {
   const segments = pathname.split('/').filter(Boolean);
+  const rootPageRoutes = rootPageEntries().map(([, output]) => `/${output.replace(/index\.html$/, '')}`);
   return pathname === '/' || pathname === '/README.md' || pathname === '/thank-you.html' ||
     (segments.length === 1 && Boolean(path.extname(pathname))) ||
-    ['/assets', '/blog', '/cdn', '/examples', '/img', '/sr-71', '/people'].some(root =>
+    rootPageRoutes.some(route => pathname === route || pathname === route.replace(/\/$/, '')) ||
+    ['/assets', '/blog', '/cdn', '/examples', '/img'].some(root =>
       pathname === root || pathname.startsWith(`${root}/`));
 }
 
@@ -442,7 +457,7 @@ function buildSite({ outputDir = DEFAULT_OUTPUT, siteUrl = process.env.SITE_URL 
   fs.writeFileSync(path.join(destination, 'index.html'), renderHomepage(entries, siteUrl, cssHash));
   const generatedPages = ['index.html'];
 
-  const archiveSource = matter(fs.readFileSync(path.join(ROOT, '_posts', 'index.md'), 'utf8'));
+  const archiveSource = matter(fs.readFileSync(path.join(ROOT, 'src', 'blog', 'index.md'), 'utf8'));
   const archiveMarker = '<!-- blog:archive -->';
   const archiveContent = replaceMarker(archiveSource.content, archiveMarker, renderArchive(entries));
   const archiveUrl = archiveSource.data.permalink || '/blog/';
@@ -461,21 +476,25 @@ function buildSite({ outputDir = DEFAULT_OUTPUT, siteUrl = process.env.SITE_URL 
     generatedPages.push(`blog/${entry.name}/index.html`);
   }
 
-  // thank-you.html keeps its extension: external form redirects point to it.
-  const rootPages = { 'thank-you.md': 'thank-you.html', 'projects.md': 'projects/index.html', 'sr-71.md': 'sr-71/index.html', 'people.md': 'people/index.html' };
-  for (const [rootPage, output] of Object.entries(rootPages)) {
-    const source = path.join(ROOT, rootPage);
-    fs.copyFileSync(source, path.join(destination, rootPage));
+  const rootPages = rootPageEntries();
+  for (const [rootPage, output] of rootPages) {
+    if (generatedPages.includes(output)) throw new Error(`Root page ${rootPage} conflicts with generated output ${output}`);
+    const source = path.join(ROOT, 'src', rootPage);
+    const sourceCopy = path.join(destination, rootPage);
+    fs.mkdirSync(path.dirname(sourceCopy), { recursive: true });
+    fs.copyFileSync(source, sourceCopy);
     const page = matter(fs.readFileSync(source, 'utf8'));
-    const title = page.data.title || TITLE;
-    const content = briefExternalLinks(`${page.data.title ? breadcrumbs(title, true) : ''}${renderMarkdown(page.content)}`);
+    const slug = path.basename(rootPage) === 'index.md' ? path.basename(path.dirname(rootPage)) : path.basename(rootPage, '.md');
+    const title = page.data.title || slug.charAt(0).toUpperCase() + slug.slice(1);
+    const rendered = `${page.data.title ? breadcrumbs(title, true) : ''}${renderMarkdown(page.content)}`;
+    const content = output === 'about/index.html' ? rendered : briefExternalLinks(rendered);
     fs.mkdirSync(path.dirname(path.join(destination, output)), { recursive: true });
     fs.writeFileSync(path.join(destination, output), renderLayout(content, title, `/${output.replace(/index\.html$/, '')}`, siteUrl, cssHash, false, page.data.description || DESCRIPTION));
     generatedPages.push(output);
   }
   validateLocalLinks(destination, generatedPages, siteUrl);
 
-  return { articles: entries.length, rootPages: Object.keys(rootPages).length, outputDir: destination };
+  return { articles: entries.length, rootPages: rootPages.length, outputDir: destination };
 }
 
 if (require.main === module) {

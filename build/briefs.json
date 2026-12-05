@@ -122,6 +122,17 @@
       ]
     ]
   },
+  "https://gis3w.it": {
+    "tag": "Day job",
+    "title": "G3W-SUITE",
+    "body": "Take a QGIS project, publish it as a web map: g3w-admin on the server, g3w-client in the browser, Docker to ship the lot. Most of my brownfield war stories start here.",
+    "facts": [
+      [
+        "Website",
+        "<a href=\"https://gis3w.it\">gis3w.it</a>"
+      ]
+    ]
+  },
   "https://www.npmjs.com/~raruto": {
     "tag": "Comms",
     "title": "npm",

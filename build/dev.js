@@ -95,7 +95,7 @@ function rebuild() {
   }, 150);
 }
 
-const watchers = ['_posts', 'index.html', 'thank-you.md', 'projects.md', 'people.md', 'README.md', 'AGENTS.md', 'cdn', 'static/assets', 'static/img']
+const watchers = ['src', 'README.md', 'AGENTS.md', 'cdn', 'static/assets', 'static/img']
   .map(target => {
     const directory = path.join(ROOT, target);
     return fs.watch(directory, { recursive: fs.statSync(directory).isDirectory() }, rebuild);

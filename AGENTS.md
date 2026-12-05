@@ -5,8 +5,9 @@
 - **`README.md`:** public homepage. Touch only what is explicitly asked; never alter formatting, links, or add technical docs.
 - **Read-only directories:** never modify, add, remove, or move files in `cdn/` or `static/img/`.
 - **Output:** builds land in `static/`, read-only directories above stay untouched.
-- **Clean URLs:** new pages ship as `name/index.html` and are linked as `/name/`. Never expose `.html` in URLs (`/thank-you.html` is a legacy exception: external form redirects point to it).
-- **External links live inside cards:** no page sends a visitor off-site in one click. Outside a `<dialog class="card">`, an external URL renders as a `<button class="link" commandfor="…" command="show-modal">` that opens a brief with real, verified info and the actual links. No JS: Invoker Commands open it, `closedby="any"` closes it. `briefExternalLinks()` in `build/build.js` converts homepage, hangar, archive and thank-you automatically. Live facts come from `build/hangar.json`, regenerated nightly by CI via `npm run hangar`: airframe stars, stack, latest release, install, demo, repo, plus the comms counts (public repos, most starred, packages per registry, g3w-suite commits). Never hand-edit it. Hand-written copy lives in `build/briefs.json` (same fact-check rules as debriefs): it sets body, label order and fallback values; a live fact with the same label wins. Any other external URL without an entry there fails the build. The homepage airframe count is computed from `projects.md` at build time. Debriefs (`_posts/`) are exempt: their inline links are citations.
+- **Page sources:** Keep `README.md` at root. Site pages live in `src/`; `src/index.md` is the homepage template and builds to `static/index.html`. Debriefs live in `src/blog/`.
+- **Clean URLs:** new pages ship as `name/index.html` and are linked as `/name/`. Never expose `.html` in URLs.
+- **External links live inside cards:** except on "About", no page sends a visitor off-site in one click. Outside a `<dialog class="card">`, an external URL renders as a `<button class="link" commandfor="…" command="show-modal">` that opens a brief with real, verified info and the actual links. No JS: Invoker Commands open it, `closedby="any"` closes it. `briefExternalLinks()` in `build/build.js` converts homepage, hangar, archive and thank-you automatically. Live facts come from `build/hangar.json`, regenerated nightly by CI via `npm run hangar`: airframe stars, stack, latest release, install, demo, repo, plus the comms counts (public repos, most starred, packages per registry, g3w-suite commits). Never hand-edit it. Hand-written copy lives in `build/briefs.json` (same fact-check rules as debriefs): it sets body, label order and fallback values; a live fact with the same label wins. Any other external URL without an entry there fails the build. The homepage airframe count is computed from `src/projects.md` at build time. Debriefs (`src/blog/`) are exempt: their inline links are citations. About uses direct links for its printable CV.
 
 # Pilot & voice (raruto.github.io)
 
@@ -34,7 +35,7 @@ Use the on-board names, not brochure synonyms:
 - **Hangar:** projects. **Airframe** = single project, **SR-0x** = homepage flagship, **Museum** = archived stuff.
 - **Comms:** contacts.
 
-## Debriefs (`_posts/`)
+## Debriefs (`src/blog/`)
 Whenever you write or touch a debrief:
 1. **Fact-check first:** every repo, PR, issue, commit, date, and "merged/fixed" claim must match GitHub. When a detail is missing or doubtful, query it with `gh api` (e.g. `gh api repos/OWNER/REPO/pulls/N`, `gh api "search/issues?q=author:Raruto+created:YYYY-MM"`). Still unverifiable? Cut it.
 2. **Story, not activity log:** lead with the problem, then what I did about it. Drop "In <month> I contributed to…" openers and link-dump paragraphs.
