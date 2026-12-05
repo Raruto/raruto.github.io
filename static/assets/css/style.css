@@ -122,6 +122,7 @@ footer{text-align:center}
 .airframes--compact{grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:8px}
 .airframes--compact li{padding:8px 10px}
 .airframes--compact li > :is(a,.link){font-size:13px}
+.airframes--log{grid-template-columns:repeat(2,minmax(0,1fr))}
 .airframes--compact li p{font-size:.82em}
 .airframes--people{grid-template-columns:repeat(2,minmax(0,1fr))}
 .airframes--people li{display:grid;grid-template-columns:48px minmax(0,1fr);column-gap:10px;align-content:start}
@@ -130,7 +131,7 @@ footer{text-align:center}
 .airframes__avatar{display:block;box-sizing:border-box;width:48px;height:48px;margin:0;padding:0;border:2px outset var(--seam);object-fit:cover}
 .airframes--people figure{margin:0}
 .airframes--people figcaption{color:var(--muted);font:10px/1.2 Consolas,Monaco,monospace}
-@media screen and (max-width:600px){.airframes--people{grid-template-columns:1fr}}
+@media screen and (max-width:600px){.airframes--people,.airframes--log{grid-template-columns:1fr}}
 .hangar__bays{display:flex;flex-wrap:wrap;gap:6px;margin:16px 0 8px}
 .hangar__bays a{padding:2px 8px;border:2px outset #3a3f46;background:#0f1012;font:12px Consolas,Monaco,monospace;text-decoration:none;text-transform:uppercase}
 .airframes--log li > :is(a,.link){font:bold 14px/1.35 Verdana,Geneva,sans-serif;overflow-wrap:normal}
