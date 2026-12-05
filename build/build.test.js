@@ -123,7 +123,7 @@ test('builds the Slate site with working homepage, archive, and extensionless ar
     assert.match(codeSample, /class="nt"/);
     assert.match(read('thank-you.html'), /Message delivered!/);
     assert.match(read('projects/index.html'), /aria-label="Breadcrumb"[\s\S]*leaflet-kmz/);
-    assert.match(home, /Full hangar: \d+ airframes, sorted by family/);
+    assert.match(home, /38 more inside/);
     assert.doesNotMatch(home, /hangar:count/);
     assert.match(home, /href="\/projects\/"/);
     assert.match(home, /<ul class="comms__links">[\s\S]*<button type="button" class="link" commandfor="brief-linkedin-com-in-raruto" command="show-modal"><span>LinkedIn<\/span>[\s\S]*<\/ul>\s*<p align="right" class="comms__role">Software Engineer @ <button type="button" class="link" commandfor="brief-github-com-g3w-suite" command="show-modal">g3w-suite<\/button>/);

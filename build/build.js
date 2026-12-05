@@ -330,7 +330,7 @@ function renderHomepage(entries, siteUrl, cssHash) {
   let content = replaceMarker(homepage, '<!-- homepage:readme-intro -->', intro);
   content = replaceMarker(content, '<!-- homepage:latest-posts -->', `<ul class="latest-posts__list">\n  ${latest}\n</ul>`);
   content = replaceMarker(content, '<!-- homepage:readme-contacts -->', renderMarkdown(readme.slice(contactsIndex + contactsHeading.length)));
-  content = replaceMarker(content, '<!-- hangar:count -->', String(AIRFRAMES));
+  content = replaceMarker(content, '<!-- hangar:count -->', String(AIRFRAMES - 4));
   const workflows = renderCard({
     id: 'workflows', tag: 'Platform &middot; Workflows', title: 'Boring by design.',
     body: 'Multi-container GIS stacks, reproducible dev environments, and CI/CD pipelines that turn a <code>git push</code> into tested packages and live deployments, without anyone babysitting the process.',
