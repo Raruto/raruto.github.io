@@ -124,7 +124,9 @@ test('builds the Slate site with working homepage, archive, and extensionless ar
     assert.match(read('thank-you.html'), /Message delivered!/);
     assert.match(read('projects/index.html'), /aria-label="Breadcrumb"[\s\S]*leaflet-kmz/);
     assert.match(home, /38 more inside/);
+    assert.match(home, new RegExp(`${result.articles - 5} more inside`));
     assert.doesNotMatch(home, /hangar:count/);
+    assert.doesNotMatch(home, /archive:count/);
     assert.match(home, /href="\/projects\/"/);
     assert.match(home, /<ul class="comms__links">[\s\S]*<button type="button" class="link" commandfor="brief-linkedin-com-in-raruto" command="show-modal"><span>LinkedIn<\/span>[\s\S]*<\/ul>\s*<p align="right" class="comms__role">Software Engineer @ <button type="button" class="link" commandfor="brief-github-com-g3w-suite" command="show-modal">g3w-suite<\/button>/);
     assert.ok(fs.existsSync(path.join(output, 'assets', 'css', 'style.css')));

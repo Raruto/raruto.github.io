@@ -322,13 +322,15 @@ function renderHomepage(entries, siteUrl, cssHash) {
   const contactsIndex = readme.indexOf(contactsHeading);
   if (contactsIndex < 0) throw new Error('README.md is missing the Contacts section');
   const homepage = fs.readFileSync(path.join(ROOT, 'index.html'), 'utf8');
-  const latest = entries.slice(0, 5).map(entry =>
+  const latestEntries = entries.slice(0, 5);
+  const latest = latestEntries.map(entry =>
     `<li><a href="/blog/${escapeHtml(entry.name)}/">${escapeHtml(entry.title)} <span aria-hidden="true">&rarr;</span></a></li>`
   ).join('\n  ');
   const intro = replaceMarker(renderMarkdown(readme.slice(0, contactsIndex)), '<a href="https://raruto.github.io/blog/2026-08/">workflows</a>',
     `<button type="button" class="link" ${openCard('workflows')}>workflows</button>`);
   let content = replaceMarker(homepage, '<!-- homepage:readme-intro -->', intro);
   content = replaceMarker(content, '<!-- homepage:latest-posts -->', `<ul class="latest-posts__list">\n  ${latest}\n</ul>`);
+  content = replaceMarker(content, '<!-- archive:count -->', String(entries.length - latestEntries.length));
   content = replaceMarker(content, '<!-- homepage:readme-contacts -->', renderMarkdown(readme.slice(contactsIndex + contactsHeading.length)));
   content = replaceMarker(content, '<!-- hangar:count -->', String(AIRFRAMES - 4));
   const workflows = renderCard({
