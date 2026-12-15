@@ -131,7 +131,7 @@ test('builds the Slate site with working homepage, archive, and extensionless ar
     assert.match(codeSample, /class="nt"/);
     assert.match(read('thank-you.html'), /Message delivered!/);
     assert.match(read('projects/index.html'), /aria-label="Breadcrumb"[\s\S]*leaflet-kmz/);
-    assert.match(home, /38 more inside/);
+    assert.match(home, /37 more inside/);
     assert.match(home, new RegExp(`${result.articles - 5} more inside`));
     assert.doesNotMatch(home, /hangar:count/);
     assert.doesNotMatch(home, /archive:count/);

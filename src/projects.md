@@ -33,7 +33,6 @@ Everything I shipped and didn't delete. Grouped by family, newest first. Some st
   <li><span class="airframes__tail">2026</span><a href="https://github.com/g3w-suite/g3w-admin-filemanager/">g3w-admin-filemanager</a><p>A file manager. Yes, another one.</p></li>
   <li><span class="airframes__tail">2026</span><a href="https://github.com/g3w-suite/g3w-admin-plugins/">g3w-admin-plugins</a><p>A plugin for plugins. Discover, install, configure.</p></li>
   <li><span class="airframes__tail">2026</span><a href="https://github.com/g3w-suite/g3w-admin-panoramax">g3w-admin-panoramax</a><p>Panoramax imagery, one map control away.</p></li>
-  <li><span class="airframes__tail">2025</span><a href="https://github.com/g3w-suite/g3w-admin-cdu">g3w-admin-cdu</a><p>Urban-planning certificates, generated instead of hand-typed.</p></li>
   <li><span class="airframes__tail">2024</span><a href="https://github.com/g3w-suite/g3w-admin-pdnd">g3w-admin-pdnd</a><p>Italy's PDND. Bureaucracy, as an API.</p></li>
   <li><span class="airframes__tail">2024</span><a href="https://github.com/g3w-suite/g3w-admin-portal">g3w-admin-portal</a><p>Next-gen frontend portal. Every portal is next-gen until the next one.</p></li>
   <li><span class="airframes__tail">2023</span><a href="https://github.com/g3w-suite/g3w-admin-processing">g3w-admin-processing</a><p>QGIS Processing, from the browser.</p></li>
