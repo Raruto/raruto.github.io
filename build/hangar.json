@@ -287,11 +287,11 @@
     "facts": [
       [
         "Stack",
-        "JavaScript &middot; MPL-2.0"
+        "Python &middot; MPL-2.0"
       ],
       [
         "Latest",
-        "v0.0.1"
+        "v0.0.2"
       ],
       [
         "Install",
@@ -883,7 +883,7 @@
     "facts": [
       [
         "My commits",
-        "1,141"
+        "1,146"
       ]
     ]
   },
